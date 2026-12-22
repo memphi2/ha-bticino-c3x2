@@ -1,0 +1,3880 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "zeroconf_confirm": {
+        "title": "BTicino C3X2 gefunden",
+        "description": "Eine Station hat sich unter {host} im Netz gemeldet. Gib deinen berechtigten SSH-Zugang ein, um sie einzurichten. Home Assistant speichert den Hostschlüssel, den die Station bei dieser ersten Verbindung zeigt, und verlangt ihn bei jeder späteren.",
+        "data": {
+          "port": "SSH-Port",
+          "private_key": "Privater SSH-Schlüssel",
+          "passphrase": "Passphrase des privaten Schlüssels",
+          "username": "Benutzername",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "port": "Standard 22.",
+          "username": "Standard root.",
+          "private_key": "Standard leer.",
+          "passphrase": "Standard leer.",
+          "password": "Standard leer."
+        }
+      },
+      "reconfigure": {
+        "title": "Dieselbe BTicino C3X2 neu verbinden",
+        "description": "Gib den SSH-Zugang derselben Station ein. Home Assistant speichert den Hostschlüssel, den die Station jetzt zeigt; die Gerätekennung muss übereinstimmen.",
+        "data": {
+          "host": "Stationsadresse",
+          "port": "SSH-Port",
+          "private_key": "Privater SSH-Schlüssel",
+          "passphrase": "Passphrase des privaten Schlüssels",
+          "username": "Benutzername",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "port": "Standard 22.",
+          "username": "Standard root.",
+          "private_key": "Standard leer.",
+          "passphrase": "Standard leer.",
+          "password": "Standard leer.",
+          "host": "Standard leer."
+        }
+      },
+      "reauth_confirm": {
+        "title": "SSH-Zugang erneuern",
+        "description": "Gib die aktuellen Anmeldedaten ein. Home Assistant prüft den gespeicherten Hostschlüssel und die Gerätekennung.",
+        "data": {
+          "password": "Passwort",
+          "private_key": "Privater SSH-Schlüssel",
+          "passphrase": "Passphrase des privaten Schlüssels"
+        },
+        "data_description": {
+          "private_key": "Standard leer.",
+          "passphrase": "Standard leer.",
+          "password": "Standard leer."
+        }
+      },
+      "ssh": {
+        "title": "BTicino C3X2 verbinden",
+        "description": "Verwende die von Home Assistant erreichbare Stationsadresse und deinen autorisierten SSH-Zugang. Home Assistant speichert den Hostschlüssel, den die Station bei dieser ersten Verbindung zeigt, und verlangt ihn bei jeder weiteren.",
+        "data": {
+          "host": "Stationsadresse",
+          "port": "SSH-Port",
+          "private_key": "Privater SSH-Schlüssel",
+          "passphrase": "Passphrase des privaten Schlüssels",
+          "username": "Benutzername",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "port": "Standard 22.",
+          "username": "Standard root.",
+          "private_key": "Standard leer.",
+          "passphrase": "Standard leer.",
+          "password": "Standard leer.",
+          "host": "Standard leer."
+        }
+      },
+      "features": {
+        "title": "Grundfunktionen",
+        "description": "Beim Bestätigen startet der Agent im RAM. Die Station klingelt unabhängig vom gewählten Rufziel.",
+        "data": {
+          "live_self_view": "Livebild aktivieren",
+          "call_destination": "Rufziel",
+          "visitor_recording_storage": "Besucheraufnahmen",
+          "smart_home_wall_edit": "Bearbeiten am Wanddisplay erlauben",
+          "smart_home_assist": "Sprachassistent an der Station"
+        },
+        "data_description": {
+          "live_self_view": "Standard Ein. Zeigt das Bild der Haustür auf Abruf und beim Klingeln. Ermöglicht auch Anrufe zur Innenstation. Besucherbilder werden dann in Home Assistant gespeichert, standardmäßig 14 Tage.",
+          "call_destination": "Standard Home Assistant. Wähle die Hersteller-App, wenn sie bei Türrufen klingeln soll.",
+          "visitor_recording_storage": "Standard Gerätespeicher. Neue Aufnahmen im RAM gehen beim Neustart verloren. Beim Start mit leerem Archiv bleiben ältere Aufnahmen verborgen.",
+          "smart_home_wall_edit": "Standard ein. Jeder am Display kann Entitäten hinzufügen und bedienen, auch Kameras, Skripte und Türöffnertasten. Für Schlösser und Alarmanlagen gelten eigene Freigaben.",
+          "smart_home_assist": "Standard ein. Jeder am Display kann den gewählten Assistenten nutzen. Auch Home Assistant kann das Mikrofon bei geschlossenem Panel für Gespräche oder Fragen öffnen. Cloud-Dienste können Sprache und Text erhalten. Per Sprache bedienbar ist, was Home Assistant für Assist freigibt, standardmäßig auch Abdeckungen, Schalter und Lichter. Kein Aktivierungswort."
+        }
+      }
+    },
+    "error": {
+      "wrong_device": "Die Modellkennung passt nicht zur C3X2.",
+      "invalid_auth": "Die SSH-Anmeldung ist fehlgeschlagen.",
+      "cannot_connect": "Der Statusagent ist nicht erreichbar.",
+      "invalid_host_key": "Gib einen öffentlichen OpenSSH-Hostschlüssel ein.",
+      "host_key_mismatch": "Der SSH-Hostschlüssel der Station hat sich geändert.",
+      "unsupported_runtime": "Firmware, Laufzeitumgebung oder Agentprotokoll werden nicht unterstützt. Firmware 1.2.1 ist erforderlich.",
+      "invalid_identity": "Die Station liefert keine dauerhafte Gerätekennung.",
+      "invalid_response": "Die Statusantwort ist ungültig.",
+      "invalid_ssh_key": "Der private Schlüssel konnte mit dieser Passphrase nicht gelesen werden.",
+      "agent_bundle_damaged": "Die mit der Integration gelieferten Agent-Dateien sind beschädigt.",
+      "agent_install_failed": "Der Agent konnte nicht auf der Station installiert werden.",
+      "agent_unreachable": "Der Agent wurde gestartet, antwortet aber nicht auf seinem Port.",
+      "station_busy": "Die Station ist in einem Ruf oder einer Sitzung. Ihre Dienste werden jetzt nicht neu gestartet; im Leerlauf erneut versuchen.",
+      "wrong_station": "Der Agent meldet eine andere Station.",
+      "unknown": "Unerwarteter Fehler.",
+      "ram_protection_failed": "Die RAM-Kopie der Stationskonfiguration konnte nicht eingerichtet oder geprüft werden. Prüfe freien Speicher und SSH-Verbindung."
+    },
+    "abort": {
+      "not_c3x2": "Die Meldung stammt nicht von einer C3X2-Station.",
+      "already_in_progress": "Diese Station wird bereits eingerichtet.",
+      "already_configured": "Diese Station ist bereits eingerichtet.",
+      "reconfigure_successful": "Verbindung aktualisiert.",
+      "reauth_successful": "SSH-Zugangsdaten aktualisiert.",
+      "unique_id_mismatch": "Der Zugang gehört zu einer anderen Station."
+    }
+  },
+  "device": {
+    "outdoor_unit": {
+      "name": "Außenstelle {unit}"
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "doorbell_pressed": "Türklingel gedrückt",
+      "floor_bell_pressed": "Etagenklingel gedrückt",
+      "door_unlock_started": "Türöffner gestartet",
+      "stair_light_activated": "Treppenlicht aktiviert",
+      "activation_executed": "Geräteaktion ausgeführt",
+      "intercom_call": "Sprechanruf",
+      "call_answered": "Ruf angenommen",
+      "call_missed": "Anruf verpasst",
+      "call_ended": "Ruf beendet"
+    },
+    "extra_fields": {
+      "address": "Busadresse",
+      "direction": "Richtung",
+      "call_type": "Rufart",
+      "peer_address": "Adresse der Gegenstelle",
+      "phase": "Phase",
+      "source": "Auslöser"
+    }
+  },
+  "entity": {
+    "media_player": {
+      "station_speaker": {
+        "name": "Innenlautsprecher"
+      }
+    },
+    "assist_satellite": {
+      "assist": {
+        "name": "Assist-Satellit"
+      }
+    },
+    "switch": {
+      "stream_snapshots": {
+        "name": "Bilder speichern",
+        "state_attributes": {
+          "last_failure": {
+            "name": "Letzter Fehler",
+            "state": {
+              "save_failed": "Bild konnte nicht gespeichert werden"
+            }
+          }
+        }
+      },
+      "save_images": {
+        "name": "Bilder speichern"
+      },
+      "wifi_power_save": {
+        "name": "WLAN-Energiesparen"
+      },
+      "answering_machine": {
+        "name": "Anrufbeantworter",
+        "state_attributes": {
+          "greeting_message_enabled": {
+            "name": "Begrüßung aktiv"
+          }
+        }
+      }
+    },
+    "number": {
+      "panel_brightness": {
+        "name": "Panelhelligkeit"
+      },
+      "ring_volume": {
+        "name": "Ruftonlautstärke"
+      },
+      "outdoor_volume": {
+        "name": "Gesprächslautstärke außen"
+      },
+      "indoor_volume": {
+        "name": "Gesprächslautstärke innen"
+      },
+      "do_not_disturb_duration": {
+        "name": "Stumm-Dauer"
+      }
+    },
+    "select": {
+      "do_not_disturb": {
+        "name": "Nicht stören",
+        "state": {
+          "off": "Klingelton an",
+          "temporary": "Vorübergehend stumm",
+          "always": "Immer stumm"
+        }
+      },
+      "ha_entrance_calls": {
+        "name": "Rufziel",
+        "state_attributes": {
+          "handles": {
+            "name": "Rufart",
+            "state": {
+              "entrance_calls": "Türrufe"
+            }
+          }
+        },
+        "state": {
+          "ha": "Home Assistant",
+          "app": "Hersteller-App"
+        }
+      },
+      "pipeline": {
+        "name": "Assistent",
+        "state": {
+          "preferred": "Bevorzugt"
+        }
+      },
+      "vad_sensitivity": {
+        "name": "Erkennung des Sprechendes",
+        "state": {
+          "default": "Standard",
+          "aggressive": "Aggressiv",
+          "relaxed": "Entspannt"
+        }
+      }
+    },
+    "sensor": {
+      "call": {
+        "name": "Anruf",
+        "state": {
+          "idle": "Ruhe",
+          "ringing": "Klingelt",
+          "answered": "Angenommen",
+          "viewing": "Ansicht"
+        },
+        "state_attributes": {
+          "call_id": {
+            "name": "Rufkennung"
+          },
+          "attribution": {
+            "name": "Zuordnung der Außenstelle",
+            "state": {
+              "pending": "Ausstehend",
+              "caller_frame": "Anrufer erkannt",
+              "default_fallback": "Standardeingang"
+            }
+          }
+        }
+      },
+      "uptime_seconds": {
+        "name": "Betriebszeit"
+      },
+      "memory_available_kib": {
+        "name": "Verfügbarer Arbeitsspeicher",
+        "state_attributes": {
+          "total_kib": {
+            "name": "Gesamt (KiB)"
+          },
+          "used_kib": {
+            "name": "Belegt (KiB)"
+          },
+          "usage_percent": {
+            "name": "Auslastung (%)"
+          }
+        }
+      },
+      "wifi_signal_dbm": {
+        "name": "WLAN",
+        "state_attributes": {
+          "frequency_mhz": {
+            "name": "Frequenz (MHz)"
+          }
+        }
+      },
+      "voicemail_unread": {
+        "name": "Ungelesene Nachrichten",
+        "state_attributes": {
+          "latest_message_transcript": {
+            "name": "Text der letzten Nachricht"
+          },
+          "latest_message_transcribed_at": {
+            "name": "In Text umgewandelt am"
+          },
+          "total": {
+            "name": "Nachrichten insgesamt"
+          },
+          "latest_message_at": {
+            "name": "Letzte Aufnahme"
+          }
+        }
+      },
+      "device_cpu": {
+        "name": "Prozessor",
+        "state_attributes": {
+          "cpu_count": {
+            "name": "Prozessorkerne"
+          },
+          "temperature_c": {
+            "name": "Temperatur (°C)"
+          },
+          "frequency_mhz": {
+            "name": "Taktfrequenz (MHz)"
+          }
+        }
+      },
+      "bus_address": {
+        "name": "Busadresse"
+      },
+      "missed_calls": {
+        "name": "Verpasste Anrufe"
+      },
+      "visitor_description": {
+        "name": "Besucherbeschreibung",
+        "state_attributes": {
+          "call_id": {
+            "name": "Rufkennung"
+          },
+          "visit_id": {
+            "name": "Besuchskennung"
+          },
+          "unit": {
+            "name": "Außenstelle"
+          },
+          "described_at": {
+            "name": "Beschreibung erstellt"
+          },
+          "media_content_id": {
+            "name": "Medienkennung"
+          }
+        }
+      },
+      "active_session": {
+        "name": "Aktive Sitzung",
+        "state": {
+          "idle": "Leerlauf",
+          "view": "Kameraansicht",
+          "outdoor_call": "Außenruf",
+          "home_call": "Anruf zur Innenstation",
+          "intercom": "Sprechanruf",
+          "other": "Sonstige Sitzung"
+        },
+        "state_attributes": {
+          "session_origin": {
+            "name": "Sitzungsquelle",
+            "state": {
+              "ha": "Home Assistant",
+              "agent": "Stationsagent",
+              "local": "Lokaler Auftrag",
+              "station": "Diese Station",
+              "bus": "Andere Station",
+              "entrance": "Außenstation"
+            }
+          },
+          "session_duration": {
+            "name": "Beobachtete Sitzungsdauer (s)"
+          },
+          "active_camera": {
+            "name": "Kameraadresse"
+          },
+          "scs_state": {
+            "name": "SCS-Sitzungscode"
+          },
+          "last_answer_source": {
+            "name": "Quelle der letzten Rufannahme",
+            "state": {
+              "ha": "Home Assistant",
+              "app": "Hersteller-App",
+              "display": "Stationsdisplay"
+            }
+          },
+          "last_error_stage": {
+            "name": "Letzter fehlgeschlagener Schritt",
+            "state": {
+              "preflight": "Voraussetzungen prüfen",
+              "reserve": "Sitzung reservieren",
+              "subscribe": "Ereignisse abonnieren",
+              "receive_offer": "Angebot empfangen",
+              "prepare_answer": "Antwort vorbereiten",
+              "prepare_offer": "Angebot vorbereiten",
+              "advertise": "Sitzung ankündigen",
+              "send_offer": "Angebot senden",
+              "send_answer": "Antwort senden",
+              "receive_answer": "Antwort empfangen",
+              "apply_answer": "Antwort verarbeiten",
+              "send_ice": "Netzwerkdaten senden",
+              "apply_ice": "Netzwerkdaten verarbeiten",
+              "station_report": "Stationsmeldung",
+              "receive_picture": "Bild empfangen",
+              "browser": "Browser"
+            }
+          },
+          "phase": {
+            "name": "Sitzungsphase",
+            "state": {
+              "starting": "Startet",
+              "requested": "Angefordert",
+              "picture": "Bild empfangen",
+              "ringing": "Klingelt",
+              "answered": "Angenommen"
+            }
+          },
+          "scs_context": {
+            "name": "Busaktivität",
+            "state": {
+              "idle": "Leerlauf",
+              "starting": "Startet",
+              "call_setup": "Rufaufbau",
+              "camera_view": "Kameraansicht",
+              "waiting": "Warten",
+              "outgoing": "Ausgehender Ruf",
+              "communication": "Gespräch",
+              "answering_machine": "Anrufbeantworter",
+              "greeting": "Begrüßung",
+              "recording": "Aufnahme",
+              "stopping": "Wird beendet",
+              "alarm_recording": "Alarmaufnahme",
+              "media": "Medienbetrieb"
+            }
+          },
+          "scs_codes": {
+            "name": "Verlauf der Buszustände"
+          },
+          "answer_source": {
+            "name": "Angenommen von",
+            "state": {
+              "ha": "Home Assistant",
+              "app": "Hersteller-App",
+              "display": "Stationsdisplay"
+            }
+          },
+          "answer_evidence": {
+            "name": "Sicherheit der Zuordnung",
+            "state": {
+              "confirmed": "Bestätigt",
+              "inferred": "Abgeleitet"
+            }
+          },
+          "first_picture_ms": {
+            "name": "Zeit bis zum ersten Bild (ms)"
+          },
+          "intercom_kind": {
+            "name": "Rufart",
+            "state": {
+              "internal": "Interner Ruf",
+              "external": "Externer Ruf",
+              "general": "Sammelruf",
+              "pager": "Durchsage"
+            }
+          },
+          "intercom_direction": {
+            "name": "Richtung",
+            "state": {
+              "incoming": "Eingehend",
+              "outgoing": "Ausgehend"
+            }
+          },
+          "intercom_peer": {
+            "name": "Gegenstelle"
+          },
+          "recipient": {
+            "name": "Zugewiesen an",
+            "state": {
+              "ha": "Home Assistant",
+              "app": "Hersteller-App",
+              "none": "Niemand"
+            }
+          },
+          "ha_picture_received": {
+            "name": "Bild in Home Assistant empfangen"
+          },
+          "last_media_event": {
+            "name": "Letztes Medienereignis",
+            "state": {
+              "agent_offer": "Angebot",
+              "agent_answer": "Antwort",
+              "agent_ready": "Bereit",
+              "agent_accepted": "Angenommen",
+              "agent_failed": "Agentenfehler",
+              "agent_ended": "Sitzung beendet",
+              "webrtc_incoming_stream": "Eingehender Stream",
+              "webrtc_sdp": "Medienbeschreibung",
+              "webrtc_ice": "Verbindungsmöglichkeit",
+              "webrtc_buffer_trigger": "Pufferanforderung"
+            }
+          },
+          "last_duration_seconds": {
+            "name": "Letzte Dauer (s)"
+          },
+          "previous_session": {
+            "name": "Vorherige Sitzung"
+          },
+          "last_session_error": {
+            "name": "Letzter Sitzungsfehler",
+            "state": {
+              "station_busy": "Station ist besetzt",
+              "session_busy": "Es läuft bereits eine Mediensitzung",
+              "native_session_busy": "Rufsteuerung der Station ist belegt",
+              "media_busy": "Mediendienst ist belegt",
+              "bus_unavailable": "Stationsbus ist nicht verfügbar",
+              "broker_disconnected": "Verbindung zum Ereignisdienst der Station unterbrochen",
+              "call_service_disconnected": "Verbindung zur Rufsteuerung unterbrochen",
+              "close_unconfirmed": "Station hat das Auflegen nicht bestätigt",
+              "accept_unconfirmed": "Station hat die Rufannahme nicht bestätigt",
+              "cannot_connect": "Verbindung zum Agenten fehlgeschlagen",
+              "state_unknown": "Station konnte ihren Rufzustand nicht bestätigen",
+              "local_rtc_unavailable": "Lokaler WebRTC-Adapter ist nicht verfügbar",
+              "video_unavailable": "Video ist nicht verfügbar",
+              "session_expired": "Mediensitzung abgelaufen",
+              "timeout": "Zeitüberschreitung bei der Medienanfrage",
+              "picture_stalled": "Empfang der Videobilder abgebrochen",
+              "no_picture": "Kein erstes Videobild empfangen",
+              "invalid_auth": "Agent hat die Anmeldung abgelehnt",
+              "wrong_station": "Identität oder Fähigkeiten der Station stimmen nicht überein",
+              "unknown_unit": "Keine Außenstation mit Kamera ausgewählt",
+              "no_call": "Ruf ist nicht mehr verfügbar",
+              "no_session": "Sitzung ist auf der Station nicht mehr vorhanden",
+              "invalid_request": "Agent hat die Anfrage abgelehnt",
+              "invalid_response": "Unerwartete Antwort des Agenten",
+              "wrong_role": "Unerwartete WebRTC-Rolle",
+              "duplicate_offer": "Agent hat ein doppeltes Angebot erhalten",
+              "reservation_rejected": "Agent hat die Sitzungsanfrage abgelehnt",
+              "offer_rejected": "Agent hat das WebRTC-Angebot abgelehnt",
+              "answer_rejected": "Agent hat die WebRTC-Antwort abgelehnt",
+              "ice_rejected": "Agent hat den ICE-Kandidaten von HA abgelehnt",
+              "event_epoch_changed": "Ereignisstrom der Station wurde neu gestartet",
+              "event_gap": "Ereignisfolge der Station ist unvollständig",
+              "owner_changed": "Identität der Mediensitzung hat sich geändert",
+              "owner_unavailable": "Sitzungsinhaber ist nicht verfügbar",
+              "owner_lease_changed": "Sitzungsreservierung hat sich geändert",
+              "ownership_lost": "Sitzungszuordnung verloren",
+              "peer_replaced": "Mediengegenstelle wurde ersetzt",
+              "capture_in_use": "Medienquelle wird bereits verwendet",
+              "capture_replaced": "Medienquelle wurde ersetzt",
+              "capture_withdrawn": "Medienquelle wurde zurückgezogen",
+              "event_overflow": "Ereigniswarteschlange der Station übergelaufen",
+              "invalid_command": "Mediendienst hat den Befehl abgelehnt",
+              "local_ice_unavailable": "Kein nutzbarer ICE-Kandidat der Station",
+              "media_event_invalid": "Ungültiges Medienereignis der Station",
+              "station_ice_invalid": "Ungültiger ICE-Kandidat der Station",
+              "station_sdp_invalid": "Ungültige Sitzungsbeschreibung der Station",
+              "signalling_rejected": "Station hat die WebRTC-Signalisierung abgelehnt",
+              "worker_disconnected": "Verbindung zum Medienprozess unterbrochen",
+              "worker_exited": "Medienprozess beendet",
+              "worker_failed": "Medienprozess fehlgeschlagen",
+              "worker_protocol": "Unerwartete Antwort des Medienprozesses",
+              "station_dns_failed": "Hostname der Station konnte nicht aufgelöst werden",
+              "route_unavailable": "Keine IPv4-Route zur Station",
+              "udp_bind_failed": "HA konnte auf der gewählten Schnittstelle keinen UDP-Port öffnen",
+              "ambiguous_udp_route": "Mehrere UDP-Kandidaten auf der gewählten Route",
+              "unsupported_receiver": "WebRTC-Empfänger wird nicht unterstützt",
+              "opus_unavailable": "Opus-Codec in HA nicht verfügbar",
+              "h264_unavailable": "H.264-Codec in HA nicht verfügbar",
+              "browser_h264_missing": "Browser hat kein kompatibles H.264 angeboten",
+              "browser_offer_invalid": "HA konnte das Browserangebot nicht verarbeiten",
+              "browser_connect_failed": "WebRTC-Verbindung zum Browser fehlgeschlagen",
+              "browser_timeout": "Zeitüberschreitung beim Verbindungsaufbau zum Browser",
+              "invalid_media_data": "Ungültige Daten bei der Medienaushandlung",
+              "media_dependency": "Medienbibliothek konnte nicht geladen werden",
+              "operation_failed": "Medienvorgang fehlgeschlagen",
+              "call_service_unavailable": "Rufsteuerung ist nicht erreichbar",
+              "call_service_handshake_failed": "Rufsteuerung hat nicht richtig geantwortet",
+              "allocation_failed": "Station hat keinen freien Speicher",
+              "ice_limit": "Zu viele Netzwerkkandidaten",
+              "invalid_init": "Rufsteuerung hat die Sitzungsdaten abgelehnt",
+              "invalid_mode": "Rufsteuerung kennt diese Sitzungsart nicht",
+              "invalid_module_id": "Rufsteuerung hat die Modulkennung abgelehnt",
+              "local_claim_rejected": "Rufsteuerung hat die Reservierung abgelehnt",
+              "local_command_rejected": "Rufsteuerung hat den Befehl abgelehnt",
+              "media_disconnected": "Medienverbindung zur Station ist abgebrochen",
+              "media_retired": "Station hat die Mediensitzung beendet",
+              "owner_lease_failed": "Station konnte die Reservierung nicht speichern",
+              "owner_revoked": "Sitzungsreservierung wurde entzogen",
+              "remote_answer_rejected": "Station hat die Antwort von HA nicht angenommen",
+              "remote_ice_rejected": "Station hat den Netzwerkkandidaten von HA nicht angenommen",
+              "native_accept_rejected": "Station hat die Rufannahme abgelehnt",
+              "media_service_disconnected": "Verbindung zum Mediendienst unterbrochen",
+              "media_service_unavailable": "Mediendienst ist nicht erreichbar",
+              "native_bind_failed": "Mediendienst ließ sich der Sitzung nicht zuordnen",
+              "native_buffer_rejected": "Station hat den Videostart nicht angenommen",
+              "native_capture_mismatch": "Ruf passt nicht zur angefragten Sitzung",
+              "native_capture_replaced": "Eine andere Ansicht oder ein anderer Ruf hat übernommen",
+              "native_end_rejected": "Station hat das Auflegen nicht angenommen",
+              "native_home_channel_rejected": "Station hat den Tonkanal für den Anruf zur Innenstation abgelehnt",
+              "native_incoming_rejected": "Station hat den eingehenden Stream nicht angenommen",
+              "native_json_failed": "Station konnte die Medienanfrage nicht erstellen",
+              "native_media_failed": "Mediendienst hat einen Fehler gemeldet",
+              "native_media_rejected": "Station hat die Mediensitzung nicht angenommen",
+              "native_media_retired": "Mediendienst hat die Sitzung beendet",
+              "native_offer_missing": "Station hat kein WebRTC-Angebot zum Senden",
+              "native_ownership_lost": "Station hat den Ruf einer anderen Sitzung gegeben",
+              "native_request_failed": "Medienanfrage konnte nicht gesendet werden",
+              "native_rpc_timeout": "Mediendienst hat nicht rechtzeitig geantwortet",
+              "native_start_failed": "Station konnte das Video nicht starten",
+              "native_view_rejected": "Station hat die Ansicht nicht geöffnet",
+              "native_view_send_failed": "Ansichtsanfrage konnte nicht auf den Bus gesendet werden",
+              "native_view_unanswered": "Außenstation hat die Ansichtsanfrage nicht beantwortet",
+              "agent_error": "Unbekannter Fehlercode der Station"
+            }
+          },
+          "display_busy": {
+            "name": "Display besetzt"
+          },
+          "error_sequence": {
+            "name": "Fehlerzähler"
+          },
+          "pickup_signals": {
+            "name": "Hinweise zur Rufannahme"
+          }
+        }
+      },
+      "flash_storage": {
+        "name": "Flash-Speicher",
+        "state": {
+          "normal": "Normal",
+          "warning": "Warnung",
+          "critical": "Kritisch"
+        },
+        "state_attributes": {
+          "storage_type": {
+            "name": "Speichertyp"
+          },
+          "model": {
+            "name": "Modell"
+          },
+          "life_time_a": {
+            "name": "Geschätzter Verschleiß A"
+          },
+          "life_time_b": {
+            "name": "Geschätzter Verschleiß B"
+          },
+          "pre_eol": {
+            "name": "Reserveblöcke",
+            "state": {
+              "normal": "Normal",
+              "warning": "Warnung",
+              "critical": "Kritisch"
+            }
+          },
+          "ram_protection": {
+            "name": "RAM-Schutz",
+            "state": {
+              "active": "Aktiv",
+              "inactive": "Inaktiv"
+            }
+          },
+          "counter_status": {
+            "name": "Status des Schreibzählers",
+            "state": {
+              "available": "Verfügbar",
+              "baseline_unavailable": "Startwert fehlt",
+              "counter_reset": "Zähler zurückgesetzt"
+            }
+          },
+          "overlay_used_bytes": {
+            "name": "RAM-Overlay belegt (B)"
+          },
+          "overlay_free_bytes": {
+            "name": "RAM-Overlay frei (B)"
+          },
+          "overlay_usage_percent": {
+            "name": "RAM-Overlay Auslastung (%)"
+          },
+          "writes_since_boot": {
+            "name": "Schreibvorgänge seit Gerätestart"
+          },
+          "sectors_since_boot": {
+            "name": "Geschriebene Sektoren seit Gerätestart"
+          },
+          "bytes_since_boot": {
+            "name": "Geschriebene Bytes seit Gerätestart"
+          },
+          "writes_since_ram_protection": {
+            "name": "Schreibvorgänge seit RAM-Schutz"
+          },
+          "sectors_since_ram_protection": {
+            "name": "Geschriebene Sektoren seit RAM-Schutz"
+          },
+          "bytes_since_ram_protection": {
+            "name": "Geschriebene Bytes seit RAM-Schutz"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "door_contact": {
+        "name": "Türkontakt"
+      },
+      "panel_lit": {
+        "name": "Panelbeleuchtung"
+      },
+      "connection": {
+        "name": "Agent",
+        "state_attributes": {
+          "agent_version": {
+            "name": "Agent-Version"
+          }
+        }
+      }
+    },
+    "event": {
+      "door": {
+        "name": "Tür",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "opened": "Geöffnet"
+            }
+          },
+          "call_id": {
+            "name": "Ruf-ID"
+          },
+          "source": {
+            "name": "Auslöser",
+            "state": {
+              "agent": "Stationsagent (inkl. HA)",
+              "station": "Innenstation",
+              "service": "Herstellerdienst",
+              "bus": "Bus",
+              "unknown": "Unbekannt"
+            }
+          }
+        }
+      },
+      "doorbell_event": {
+        "name": "Klingelereignis",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ring": "Klingeln"
+            }
+          },
+          "call_id": {
+            "name": "Rufkennung"
+          },
+          "unit": {
+            "name": "Außenstelle"
+          },
+          "unit_name": {
+            "name": "Name der Außenstelle"
+          },
+          "attribution": {
+            "name": "Zuordnung der Außenstelle",
+            "state": {
+              "pending": "Ausstehend",
+              "caller_frame": "Anrufer erkannt",
+              "default_fallback": "Standardeingang"
+            }
+          },
+          "camera_entity_id": {
+            "name": "Kamera"
+          },
+          "last_ring_at": {
+            "name": "Zuletzt geklingelt"
+          }
+        }
+      },
+      "ring": {
+        "name": "Stationsklingel",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ring": "Klingeln"
+            }
+          },
+          "source": {
+            "name": "Auslöser",
+            "state": {
+              "entrance": "Außenstation"
+            }
+          },
+          "value": {
+            "name": "Wert",
+            "state": {
+              "ring": "Klingeln"
+            }
+          },
+          "call_id": {
+            "name": "Ruf-ID"
+          }
+        }
+      },
+      "floor_bell": {
+        "name": "Etagenklingel",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "ring": "Klingeln"
+            }
+          },
+          "source": {
+            "name": "Auslöser",
+            "state": {
+              "floor": "Etagenklingel"
+            }
+          },
+          "value": {
+            "name": "Wert",
+            "state": {
+              "ring": "Klingeln"
+            }
+          }
+        }
+      },
+      "stair_light": {
+        "name": "Treppenlicht",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "activated": "Eingeschaltet"
+            }
+          },
+          "address": {
+            "name": "Busadresse"
+          },
+          "source": {
+            "name": "Auslöser",
+            "state": {
+              "agent": "Stationsagent (inkl. HA)",
+              "station": "Innenstation",
+              "service": "Herstellerdienst",
+              "bus": "Bus",
+              "unknown": "Unbekannt"
+            }
+          }
+        }
+      },
+      "activation": {
+        "name": "Betätigung",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "executed": "Ausgeführt"
+            }
+          },
+          "address": {
+            "name": "Busadresse"
+          },
+          "source": {
+            "name": "Auslöser",
+            "state": {
+              "agent": "Stationsagent (inkl. HA)",
+              "station": "Innenstation",
+              "bus": "Bus",
+              "unknown": "Unbekannt"
+            }
+          }
+        }
+      },
+      "intercom_call": {
+        "name": "Sprechanruf",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "incoming": "Eingehender Ruf",
+              "outgoing": "Ausgehender Ruf",
+              "ended": "Beendet"
+            }
+          },
+          "direction": {
+            "name": "Richtung",
+            "state": {
+              "incoming": "Eingehend",
+              "outgoing": "Ausgehend"
+            }
+          },
+          "kind": {
+            "name": "Rufart",
+            "state": {
+              "internal": "Interner Ruf",
+              "external": "Externer Ruf",
+              "general": "Sammelruf",
+              "pager": "Durchsage"
+            }
+          },
+          "peer": {
+            "name": "Gegenstelle"
+          },
+          "phase": {
+            "name": "Phase",
+            "state": {
+              "ringing": "Ruft",
+              "ended": "Beendet"
+            }
+          },
+          "reason": {
+            "name": "Grund des Endes",
+            "state": {
+              "end_frame": "Ende des Rufs",
+              "station_idle": "Station im Ruhezustand"
+            }
+          }
+        }
+      },
+      "call_outcome": {
+        "name": "Rufausgang",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "answered": "Angenommen",
+              "ended": "Beendet",
+              "missed": "Verpasst"
+            }
+          },
+          "source": {
+            "name": "Angenommen von",
+            "state": {
+              "ha": "Home Assistant",
+              "display": "Stationsdisplay",
+              "app": "Hersteller-App",
+              "unknown": "Unbekannt"
+            }
+          },
+          "attribution": {
+            "name": "Herkunftserkennung",
+            "state": {
+              "confirmed": "Bestätigt",
+              "inferred": "Abgeleitet"
+            }
+          },
+          "call_id": {
+            "name": "Ruf-ID"
+          },
+          "unit": {
+            "name": "Außenstelle"
+          },
+          "unit_name": {
+            "name": "Name der Außenstelle"
+          },
+          "duration_ms": {
+            "name": "Dauer (ms)"
+          },
+          "session_kind": {
+            "name": "Sitzung",
+            "state": {
+              "outdoor_call": "Außenruf"
+            }
+          }
+        }
+      }
+    },
+    "camera": {
+      "doorbell_camera": {
+        "name": "Türklingel-Kamera",
+        "state_attributes": {
+          "stream_snapshots": {
+            "name": "Bilder speichern"
+          },
+          "snapshot_delay_seconds": {
+            "name": "HA-Wartezeit bei Liveansicht (s)"
+          },
+          "snapshot_retention_days": {
+            "name": "Aufbewahrungsdauer (Tage)"
+          },
+          "snapshot_latest": {
+            "name": "Letztes Bild"
+          },
+          "snapshot_captured_at": {
+            "name": "Aufgenommen am"
+          },
+          "snapshot_description": {
+            "name": "Bildbeschreibung"
+          },
+          "call_id": {
+            "name": "Rufkennung"
+          },
+          "session": {
+            "name": "Verbindung",
+            "state": {
+              "view": "Livebild",
+              "call": "Türruf",
+              "home_call": "Anruf zur Innenstation",
+              "waiting": "Warten"
+            }
+          },
+          "view_unit": {
+            "name": "Aktuelle Außenstelle"
+          },
+          "offer_id": {
+            "name": "Kennung des Verbindungsangebots"
+          },
+          "answered": {
+            "name": "Angenommen"
+          },
+          "local_pickup": {
+            "name": "In Home Assistant angenommen"
+          },
+          "browser_gain": {
+            "name": "Lautstärkeregelung im Browser"
+          },
+          "picture_profile": {
+            "name": "Bildprofil",
+            "state": {
+              "shared": "Gemeinsam",
+              "day": "Tag",
+              "night": "Nacht",
+              "auto": "Automatisch"
+            }
+          },
+          "picture_luma_percent": {
+            "name": "Bildhelligkeit (%)"
+          },
+          "picture_session": {
+            "name": "Bildsitzung"
+          },
+          "home_call_available": {
+            "name": "Anruf zur Innenstation möglich"
+          },
+          "quick_reply_supported": {
+            "name": "Schnellantworten möglich"
+          },
+          "default_unit": {
+            "name": "Standardeingang"
+          },
+          "call_kind": {
+            "name": "Rufart",
+            "state": {
+              "ring": "Klingelruf"
+            }
+          },
+          "call_attribution": {
+            "name": "Zuordnung der Außenstelle",
+            "state": {
+              "pending": "Ausstehend",
+              "caller_frame": "Anrufer erkannt",
+              "default_fallback": "Standardeingang"
+            }
+          },
+          "call_state": {
+            "name": "Rufstatus",
+            "state": {
+              "idle": "Ruhe",
+              "ringing": "Klingelt",
+              "answered": "Angenommen",
+              "viewing": "Ansicht"
+            }
+          },
+          "call_unit": {
+            "name": "Rufende Außenstelle"
+          },
+          "call_unit_name": {
+            "name": "Name der Außenstelle"
+          }
+        }
+      },
+      "unit_camera": {
+        "name": "Kamera",
+        "state_attributes": {
+          "stream_snapshots": {
+            "name": "Bilder speichern"
+          },
+          "snapshot_delay_seconds": {
+            "name": "HA-Wartezeit bei Liveansicht (s)"
+          },
+          "snapshot_retention_days": {
+            "name": "Aufbewahrungsdauer (Tage)"
+          },
+          "snapshot_latest": {
+            "name": "Letztes Bild"
+          },
+          "snapshot_captured_at": {
+            "name": "Aufgenommen am"
+          },
+          "snapshot_description": {
+            "name": "Bildbeschreibung"
+          },
+          "unit_id": {
+            "name": "Kennung der Außenstelle"
+          },
+          "on_demand_supported": {
+            "name": "Livebild verfügbar"
+          },
+          "bus_address": {
+            "name": "Busadresse"
+          },
+          "video": {
+            "name": "Video verfügbar"
+          },
+          "stair_light_address": {
+            "name": "Adresse des Treppenlichts"
+          }
+        }
+      },
+      "tvcc_camera": {
+        "name": "Überwachungskamera",
+        "state_attributes": {
+          "stream_snapshots": {
+            "name": "Bilder speichern"
+          },
+          "snapshot_delay_seconds": {
+            "name": "HA-Wartezeit bei Liveansicht (s)"
+          },
+          "snapshot_retention_days": {
+            "name": "Aufbewahrungsdauer (Tage)"
+          },
+          "snapshot_latest": {
+            "name": "Letztes Bild"
+          },
+          "snapshot_captured_at": {
+            "name": "Aufgenommen am"
+          },
+          "snapshot_description": {
+            "name": "Bildbeschreibung"
+          },
+          "unit_id": {
+            "name": "Kennung der Außenstelle"
+          },
+          "on_demand_supported": {
+            "name": "Livebild verfügbar"
+          },
+          "bus_address": {
+            "name": "Busadresse"
+          },
+          "video": {
+            "name": "Video verfügbar"
+          },
+          "source_type": {
+            "name": "Art der Quelle",
+            "state": {
+              "tvcc": "Überwachungskamera"
+            }
+          },
+          "source_id": {
+            "name": "Quellenkennung"
+          }
+        }
+      }
+    },
+    "button": {
+      "door": {
+        "name": "Tür öffnen",
+        "state_attributes": {
+          "unit_id": {
+            "name": "Kennung der Außenstelle"
+          },
+          "on_demand_supported": {
+            "name": "Livebild verfügbar"
+          },
+          "lock_address": {
+            "name": "Adresse des Türöffners"
+          },
+          "lock_name": {
+            "name": "Name des Türöffners"
+          }
+        }
+      },
+      "learn_hum_device": {
+        "name": "Brummfilter anlernen · Gerät"
+      },
+      "learn_hum": {
+        "name": "Brummfilter anlernen · Home Assistant"
+      },
+      "open_door": {
+        "name": "Tür öffnen · {target}",
+        "state_attributes": {
+          "scs_address": {
+            "name": "Busadresse"
+          }
+        }
+      },
+      "staircase_light": {
+        "name": "Treppenhauslicht · {target}",
+        "state_attributes": {
+          "scs_address": {
+            "name": "Busadresse"
+          }
+        }
+      },
+      "reboot": {
+        "name": "Neu starten"
+      },
+      "intercom_call": {
+        "name": "Anrufen",
+        "state_attributes": {
+          "scs_address": {
+            "name": "Busadresse"
+          },
+          "equipment": {
+            "name": "Funktion",
+            "state": {
+              "activate": "Aktivieren",
+              "intercom_call": "Sprechanruf",
+              "intercom_general_call": "Sammelruf",
+              "intercom_pager_call": "Durchsage"
+            }
+          },
+          "calling": {
+            "name": "Ruf aktiv"
+          },
+          "can_call": {
+            "name": "Anruf möglich"
+          }
+        }
+      },
+      "intercom_general_call": {
+        "name": "Rundruf",
+        "state_attributes": {
+          "scs_address": {
+            "name": "Busadresse"
+          },
+          "equipment": {
+            "name": "Funktion",
+            "state": {
+              "activate": "Aktivieren",
+              "intercom_call": "Sprechanruf",
+              "intercom_general_call": "Sammelruf",
+              "intercom_pager_call": "Durchsage"
+            }
+          },
+          "calling": {
+            "name": "Ruf aktiv"
+          },
+          "can_call": {
+            "name": "Anruf möglich"
+          }
+        }
+      },
+      "intercom_pager_call": {
+        "name": "Durchsage",
+        "state_attributes": {
+          "scs_address": {
+            "name": "Busadresse"
+          },
+          "equipment": {
+            "name": "Funktion",
+            "state": {
+              "activate": "Aktivieren",
+              "intercom_call": "Sprechanruf",
+              "intercom_general_call": "Sammelruf",
+              "intercom_pager_call": "Durchsage"
+            }
+          },
+          "calling": {
+            "name": "Ruf aktiv"
+          },
+          "can_call": {
+            "name": "Anruf möglich"
+          }
+        }
+      },
+      "intercom_hangup": {
+        "name": "Sprechanruf auflegen"
+      },
+      "smart_home": {
+        "name": "Smart Home am Display öffnen"
+      },
+      "activate": {
+        "name": "Aktivieren",
+        "state_attributes": {
+          "scs_address": {
+            "name": "Busadresse"
+          },
+          "equipment": {
+            "name": "Funktion",
+            "state": {
+              "activate": "Aktivieren",
+              "intercom_call": "Sprechanruf",
+              "intercom_general_call": "Sammelruf",
+              "intercom_pager_call": "Durchsage"
+            }
+          },
+          "calling": {
+            "name": "Ruf aktiv"
+          },
+          "can_call": {
+            "name": "Anruf möglich"
+          }
+        }
+      },
+      "assist_listen": {
+        "name": "Mit Assist sprechen"
+      }
+    },
+    "notify": {
+      "panel_notice": {
+        "name": "Smart-Home-Nachricht"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "C3X2-Einstellungen",
+        "menu_options": {
+          "inventory": "Geräte und Tasten",
+          "video": "Video",
+          "audio": "Ton und Gegensprechen",
+          "smart_home": "Smart Home",
+          "speech_ai": "Sprache und KI",
+          "system": "System und Wartung",
+          "done": "Fertig"
+        },
+        "description": "Wähle einen Bereich. „Fertig“ speichert alle Änderungen gemeinsam. Beim Schließen gehen ungespeicherte Änderungen verloren.",
+        "menu_option_descriptions": {
+          "inventory": "Außenstellen prüfen, Schloss und Licht zuordnen, Ereignisse filtern.",
+          "video": "Livebild, Bildqualität, Besucherbilder und mehrere Innenstationen.",
+          "audio": "Besucherton, Mikrofon, Brummfilter und Einmessung.",
+          "smart_home": "Displayseiten und Kacheln gestalten, Bedienrechte und Skripte festlegen.",
+          "speech_ai": "Schnellantworten, Transkription und Bildbeschreibungen.",
+          "system": "Stationssoftware, Flash-Schutz und RAM-Modus verwalten.",
+          "done": "Alle Änderungen übernehmen."
+        }
+      },
+      "features": {
+        "title": "Livebild",
+        "description": "Bei ausgeschaltetem Livebild gehen neue Türrufe an die Hersteller-App. Wohin Rufe gehen, legt **Rufziel** auf der Geräteseite der Station fest.",
+        "data": {
+          "live_self_view": "Livebild aktivieren"
+        },
+        "data_description": {
+          "live_self_view": "Standard Ein. Zeigt das Bild der Haustür auf Abruf und beim Klingeln. Ermöglicht auch Anrufe zur Innenstation. Besucherbilder werden dann in Home Assistant gespeichert, standardmäßig 14 Tage."
+        }
+      },
+      "picture_quality": {
+        "title": "Bildqualität",
+        "description": "Leere Werte verwenden die Geräteeinstellungen. Änderungen gelten ab dem nächsten Stream.",
+        "data": {
+          "picture_size": "Bildgröße",
+          "stream_fps": "Bildrate",
+          "stream_bitrate": "Bitrate"
+        },
+        "data_description": {
+          "picture_size": "Gerätestandard behält die eigene Größe der Kamera. Eine größere Bildgröße skaliert das Bild nur; 960 × 576 zeigt es in 5:3.",
+          "stream_fps": "Gerätestandard bei leerem Feld. 1–30 Bilder pro Sekunde. Leer lassen für den Wert der Station.",
+          "stream_bitrate": "Gerätestandard bei leerem Feld. 100–30720 kbit/s. Leer lassen für den Wert der Station."
+        },
+        "sections": {
+          "optimization": {
+            "name": "Bildoptimierung",
+            "data": {
+              "picture_mode": "Bildprofil",
+              "picture_threshold": "Nachtschwelle"
+            },
+            "data_description": {
+              "picture_mode": "Standard Gemeinsam. Tag und Nacht jeweils auswählen und am Livebild einstellen. Die Automatik wählt einmal pro Ansicht anhand der Bildhelligkeit.",
+              "picture_threshold": "Standard 37 %. Unterhalb der Schwelle gilt Nacht. Ohne Messwert der aktuellen Ansicht bleiben die Gerätewerte erhalten."
+            },
+            "description": "Standard ist das gemeinsame Profil. Die Nachtschwelle im Automatikmodus beträgt standardmäßig 37 %."
+          },
+          "encoder": {
+            "name": "Erweiterte Einstellungen",
+            "data": {
+              "stream_qp_max": "Maximale Bildkompression",
+              "stream_gop": "Bilder zwischen zwei Schlüsselbildern"
+            },
+            "data_description": {
+              "stream_qp_max": "Gerätestandard bei leerem Feld. Experimentell, 24–48. Kleinere Werte begrenzen die Kompression stärker und können die Datenrate erhöhen.",
+              "stream_gop": "Gerätestandard bei leerem Feld. Experimentell, 1–30 Bilder. Kürzere Abstände können die Wartezeit beim Einstieg in einen laufenden Stream senken."
+            },
+            "description": "Gerätestandard für Kompression und Schlüsselbilder. Beide Felder leer lassen."
+          }
+        }
+      },
+      "visitor_snapshot": {
+        "title": "Besucherbilder",
+        "description": "Die Station nimmt das Foto auf. Home Assistant speichert eine Kopie. Für ein späteres Motiv ändere die Aufnahmezeit der Station.",
+        "sections": {
+          "station_photo": {
+            "name": "Originalfoto der Station",
+            "description": "Standard 3 s, JPEG-Qualität laut Gerät. Gilt auch für das Foto in der Hersteller-App.",
+            "data": {
+              "station_photo_seconds": "Foto aufnehmen nach Videostart (s)",
+              "station_jpeg_quality": "JPEG-Qualität des Originals"
+            },
+            "data_description": {
+              "station_photo_seconds": "Gerätestandard mit 0 · Standard 3 s. Wähle 1–4 s. Endet das Video vorher, kann das Foto fehlen.",
+              "station_jpeg_quality": "Gerätestandard bei leerem Feld. Wähle 50–95. Höhere Werte erhalten mehr Details in neuen Fotos und benötigen mehr Speicher."
+            }
+          },
+          "ha_images": {
+            "name": "Gespeicherte Bilder in Home Assistant",
+            "description": "Standard 3 s Wartezeit, JPEG-Qualität 90, 14 Tage mit Zeitstempel.",
+            "data": {
+              "snapshot_delay_seconds": "Wartezeit bis zum Fotoabruf bei Liveansicht (s)",
+              "snapshot_jpeg_quality": "JPEG-Qualität der HA-Bilder",
+              "snapshot_retention_days": "Gespeicherte Bilder aufbewahren (Tage)",
+              "snapshot_timestamp": "Datum und Uhrzeit in gespeicherte Bilder schreiben"
+            },
+            "data_description": {
+              "snapshot_delay_seconds": "Standard 3 s. Nur bei manueller Liveansicht. HA wartet den längeren der beiden Werte ab. Bei 3 s und 5 s prüft HA nach 5 s. Beim Klingeln entfällt diese Wartezeit.",
+              "snapshot_jpeg_quality": "Standard 90. Wähle 50–95 für Bilder, die HA erzeugt, einschließlich Kamera-Standbildern. Ein höherer Wert kann fehlende Details im Original nicht zurückholen.",
+              "snapshot_retention_days": "Standard 14 Tage. Ältere Bilder werden gelöscht. Es bleiben höchstens 1000 Bilder und 128 MB.",
+              "snapshot_timestamp": "Standard Ein."
+            }
+          }
+        }
+      },
+      "connection": {
+        "title": "Stationssoftware",
+        "description": "Temporäre Anpassungen gelten im RAM. Den SSH-Zugang änderst du über „Neu konfigurieren“.",
+        "data": {
+          "agent_auto_update": "Agenten auf der Station aktuell halten",
+          "station_patches": "Temporäre Einstellungen der Station",
+          "internet_check": "Internetverbindung lokal bestätigen"
+        },
+        "data_description": {
+          "agent_auto_update": "Standard Ein.",
+          "station_patches": "Gerätestandard Aus · Standard WLAN-Verbindung halten. Solange der Router erreichbar ist, wird die WLAN-Verbindung nicht regelmäßig neu gestartet.",
+          "internet_check": "Gerätestandard Aus. Der Agent kann die Internetprüfung auf der Station im RAM beantworten. Dann meldet die Station auch bei einem echten Ausfall eine Verbindung."
+        }
+      },
+      "speech": {
+        "title": "Schnellantworten und Ansagen",
+        "description": "Wähle die Sprachausgabe und Sprache für Schnellantworten. Mit einem lokalen Dienst wie Piper bleibt der Text im Heimnetz. Ohne Auswahl kann Home Assistant seinen Cloud-Dienst verwenden. Angaben in der jeweiligen Aktion haben Vorrang.",
+        "data": {
+          "tts_engine": "Dienst für Sprachausgabe",
+          "tts_language": "Sprache",
+          "normalize_replies": "Lautstärke von Antworten und Ansagen angleichen"
+        },
+        "data_description": {
+          "tts_engine": "Standard Sprachausgabe von Home Assistant. Empfohlen wird ein lokaler Dienst wie Piper.",
+          "tts_language": "Standard Sprache des gewählten Dienstes. Leer lassen, um diese Sprache zu verwenden.",
+          "normalize_replies": "Standard Ein. HA hebt leise Ansagen um bis zu 12 dB an und senkt laute ab. Die Mikrofonfilter gelten nur für deine Stimme."
+        }
+      },
+      "ai": {
+        "title": "Besucherbilder beschreiben",
+        "description": "Der gewählte Dienst kann Daten an die Cloud senden. Lass das Feld leer, um die Funktion auszuschalten.",
+        "data": {
+          "ai_task_entity": "Dienst für Bildbeschreibungen",
+          "ai_instructions": "Anweisungen"
+        },
+        "data_description": {
+          "ai_task_entity": "Standard Aus. Die Beschreibung erscheint in der Karte und im Sensor für Besucherbeschreibungen. Der Dienst muss Bilder verarbeiten können.",
+          "ai_instructions": "Standard eingebaute Anweisungen. Was die Entität zum Bild gefragt wird. Leer lassen für die eingebauten Anweisungen: ein kurzer Satz in der Sprache von Home Assistant, ohne zu raten, wer eine Person ist."
+        }
+      },
+      "door_sound": {
+        "title": "Was ich von Besuchern höre",
+        "description": "Stelle zuerst ein, wie laut du Besucher hörst. Bei Störgeräuschen öffne „Brummen, Rauschen und Wind“.",
+        "data": {
+          "door_gain_db": "Feste Verstärkung auf der Station",
+          "door_level_mode": "Automatische Lautstärke",
+          "door_adaptive_gate": "Pausengeräusche absenken · HA",
+          "door_voice_mode": "Sprachverständlichkeit"
+        },
+        "sections": {
+          "noise": {
+            "name": "Brummen, Rauschen und Wind",
+            "description": "Standard Brummfilter Natürlich, Rauschunterdrückung Sprache schonen mit 18 dB, Windfilter aus.",
+            "data": {
+              "door_hum_filter": "Brummfilter",
+              "door_noise_mode": "Rauschunterdrückung",
+              "door_noise_reduction_db": "Stärke der Rauschunterdrückung",
+              "door_wind_filter": "Windfilter · HA"
+            },
+            "data_description": {
+              "door_hum_filter": "Gerätestandard Aus · Standard Natürlich. Natürlich und Stark filtern auf der Station. Angelernt, Eingemessen, Präzise und Adaptiv filtern in HA und schalten den Brummfilter der Station ab.",
+              "door_noise_mode": "Gerätestandard Station · Standard Sprache schonen. Bei „Station“ und „Sprache schonen“ ist die Stärke einstellbar.",
+              "door_noise_reduction_db": "Standard 18 dB. Wie weit die Station gleichmäßiges Rauschen absenkt. Niedriger stellen, wenn Stimmen blechern klingen.",
+              "door_wind_filter": "Standard Aus. Senkt bei starkem Rumpeln vorübergehend tiefe Frequenzen ab. Kann tiefe Stimmen abschwächen."
+            }
+          }
+        },
+        "data_description": {
+          "door_gain_db": "Standard 12 dB. Die Station verstärkt den Eingangston um diesen festen Wert. Auch bei ausgeschalteter Automatik wirksam.",
+          "door_level_mode": "Gerätestandard Aus. Die Station regelt auf den gewählten Zielpegel. Alternativ gleicht nur der HA-Kompressor Stimmen aus und begrenzt Spitzen. Die feste Verstärkung bleibt aktiv.",
+          "door_adaptive_gate": "Standard Aus. Home Assistant senkt leise Abschnitte um bis zu 12 dB ab. Sehr leise Stimmen können ebenfalls gedämpft werden. Entfällt bei automatischer Lautstärke auf der Station.",
+          "door_voice_mode": "Gerätestandard Aus · Standard Stimmen hervorheben · Station. Die Station hebt Konsonanten dauerhaft an. HA betont sie nur, wenn tiefe Töne überwiegen."
+        }
+      },
+      "outdoor_sound": {
+        "title": "Was Besucher von mir hören",
+        "description": "Diese Einstellungen beeinflussen, was Besucher hören. Die Browserautomatik läuft im Browser, alle anderen Tonanpassungen in HA. Die Lautstärke der Station und Anrufe zur Innenstation bleiben unverändert.",
+        "data": {
+          "mic_gain_db": "Feste Mikrofonverstärkung in HA",
+          "mic_level_mode": "Mikrofonlautstärke regeln"
+        },
+        "sections": {
+          "voice": {
+            "name": "Mikrofonfilter in HA",
+            "description": "Standard Aus für alle drei Filter.",
+            "data": {
+              "mic_highpass": "Tiefe Störgeräusche dämpfen",
+              "mic_presence": "Konsonanten hervorheben",
+              "mic_deesser": "Zischlaute dämpfen"
+            },
+            "data_description": {
+              "mic_highpass": "Standard Aus. HA dämpft Rumpeln unterhalb von 120 Hz.",
+              "mic_presence": "Standard Aus. HA hebt Konsonanten um 2,4 kHz um 3 dB an.",
+              "mic_deesser": "Standard Aus. HA schwächt scharfe S-Laute ab."
+            }
+          }
+        },
+        "data_description": {
+          "mic_gain_db": "Standard 0 dB. HA verstärkt oder dämpft deine Stimme vor dem Senden an die Außenstation.",
+          "mic_level_mode": "Standard Browserautomatik. Die Karte fordert die automatische Verstärkung im Browser an. Bei allen anderen Einstellungen fordert sie die Abschaltung an. Der Browser kann diese Vorgabe ignorieren."
+        }
+      },
+      "audio_connection": {
+        "title": "Aussetzer und Verzögerung",
+        "description": "Bei Aussetzern zuerst die Überbrückung prüfen. Die Audiodiagnose zeigt Paketverluste während eines Gesprächs.",
+        "data": {
+          "door_loss_mode": "Tonaussetzer überbrücken",
+          "door_recording_sync": "Bild und Ton synchron halten",
+          "door_audio_stats": "Audiodiagnose"
+        },
+        "sections": {
+          "buffers": {
+            "name": "Puffer bei schwankendem WLAN",
+            "description": "Standard Aus in beide Richtungen. Größere Puffer können die Verzögerung erhöhen.",
+            "data": {
+              "door_adaptive_jitter": "Audiopuffer für den Empfang",
+              "mic_adaptive_buffer": "Mikrofonpuffer automatisch anpassen"
+            },
+            "data_description": {
+              "door_adaptive_jitter": "Standard Aus. Bei schwankendem WLAN zwei bis vier Pakete puffern. Kann die Verzögerung erhöhen.",
+              "mic_adaptive_buffer": "Standard Aus. Passt den Puffer für Browserton in HA je nach Paketlaufzeit auf zwei bis vier Pakete an."
+            }
+          }
+        },
+        "data_description": {
+          "door_loss_mode": "Standard Ersatzdaten nutzen, sonst Ton ergänzen. Fehlen Ersatzdaten, schätzt Home Assistant den fehlenden Ton. Benötigt eine passende lokale Opus-Bibliothek.",
+          "door_recording_sync": "Standard Ein. Erhält kurze Tonlücken bei Livebild und Aufnahmen, damit Bild und Ton weniger auseinanderlaufen.",
+          "door_audio_stats": "Standard Aus. Zeigt Paketverluste, Laufzeitschwankungen und verfügbare Antwortzeiten während der Sitzung in der Diagnose. Speichert keinen Ton."
+        }
+      },
+      "audio_expert": {
+        "title": "Experimentelle Gerätefilter",
+        "description": "Experimentelle Optionen der Station. Ändere jeweils nur einen Wert und prüfe den Ton.",
+        "data": {
+          "door_disable_cng": "Künstliches Pausengeräusch entfernen · Gerät",
+          "door_duplex": "Gleichzeitiges Sprechen optimieren (experimentell) · Gerät",
+          "door_disable_postfilter": "KI-Nachfilter der Station deaktivieren (experimentell) · Gerät"
+        },
+        "data_description": {
+          "door_disable_cng": "Gerätestandard Aus. Einschalten entfernt das künstliche Hintergrundgeräusch der Station in Sprechpausen.",
+          "door_duplex": "Gerätestandard Aus. Alternative Einstellung der Station für gleichzeitiges Sprechen. Auf Echo achten.",
+          "door_disable_postfilter": "Gerätestandard Aus. Bei ausgeschaltetem Schalter bleibt der KI-Nachfilter aktiv. Die Echounterdrückung bleibt in beiden Fällen aktiv."
+        }
+      },
+      "audio": {
+        "title": "Ton und Gegensprechen",
+        "description": "Wähle, welche Stimme du anpassen möchtest. Änderungen gelten ab der nächsten Verbindung.",
+        "menu_options": {
+          "door_sound": "Was ich von Besuchern höre",
+          "outdoor_sound": "Was Besucher von mir hören",
+          "audio_calibration": "Pegel und Brummen einmessen",
+          "audio_connection": "Aussetzer und Verzögerung",
+          "audio_expert": "Experimentelle Gerätefilter",
+          "audio_reset": "Audio-Standardwerte wiederherstellen",
+          "back": "Zurück zu den Einstellungen"
+        },
+        "menu_option_descriptions": {
+          "door_sound": "Besucher lauter oder klarer hören. Brummen, Rauschen und Wind reduzieren.",
+          "outdoor_sound": "Mikrofonpegel und Klang deiner Stimme am Außenlautsprecher.",
+          "audio_calibration": "Empfang und Mikrofon während einer Liveansicht messen.",
+          "audio_connection": "Tonlücken überbrücken, Bild und Ton synchronisieren, Paketverluste prüfen.",
+          "audio_expert": "Pausengeräusch, gleichzeitiges Sprechen und Nachfilter der Station.",
+          "audio_reset": "Angelernte Filter löschen oder alle Tonwerte zurücksetzen."
+        }
+      },
+      "audio_calibration": {
+        "title": "Pegel und Brummen einmessen",
+        "description": "Öffne in einem zweiten Tab die Haustür in der Klingelkarte und aktiviere den Ton. Für den HA-Pegel auch das Mikrofon einschalten. Draußen ist deine Stimme hörbar. Die Messung dauert 12 Sekunden und speichert keinen Ton. Vorher offene Audioänderungen speichern. Für die Brummmessung zuerst den Brummfilter auf Aus stellen, speichern und die Ansicht neu öffnen.",
+        "data": {
+          "start": "Messung starten"
+        },
+        "data_description": {
+          "start": "Standard aus. Ausgeschaltet zurück zum Menü."
+        }
+      },
+      "audio_measure": {
+        "title": "Pegel messen",
+        "description": "Ansicht geöffnet lassen. 2 Sekunden ruhig bleiben, dann 5 Sekunden an der Tür und danach 5 Sekunden am Browsermikrofon sprechen. Nach 12 Sekunden weiter zum Ergebnis."
+      },
+      "audio_result": {
+        "title": "Audio prüfen",
+        "description": "Typischer Pegel / Spitze · bisherige → vorgeschlagene Verstärkung\n\nGerät · {door_gain_db}\n\nHA-Mikrofon · {mic_gain_db}\n\nEin Strich bedeutet fehlendes oder zu gleichmäßiges Signal. Bei Geräteautomatik entfällt die Gerätemessung. Änderungen auswählen, Ansicht beenden und mit Fertig speichern. Gilt ab der nächsten Verbindung.\n\nStabile Frequenzen · {lines}\n\nGerätefilter aktiv · {device_eq} (✓ verhindert eine unverfälschte Messung). HA und Gerät filtern nie gleichzeitig.",
+        "data": {
+          "apply_door_gain_db": "Geräteverstärkung übernehmen",
+          "apply_mic_gain_db": "HA-Mikrofonverstärkung übernehmen",
+          "hum": "Brummfilter"
+        },
+        "data_description": {
+          "apply_door_gain_db": "Standard aus.",
+          "apply_mic_gain_db": "Standard aus.",
+          "hum": "Standard Beibehalten. HA filtert nur gemessene Frequenzen. Den Filter des Geräts lernt **Brummfilter anlernen · Gerät** an der Außenstelle."
+        }
+      },
+      "audio_reset": {
+        "title": "Audio-Standardwerte wiederherstellen",
+        "description": "Wähle, was du löschen möchtest. Erst Fertig übernimmt die Änderungen. Die Einstellungen unter „Sprache und KI“ bleiben erhalten.",
+        "data": {
+          "clear_device_hum": "Gerätemessung löschen",
+          "clear_ha_hum": "Angelernte HA-Filter für alle Eingänge löschen",
+          "reset_audio": "Alle Audioeinstellungen zurücksetzen"
+        },
+        "data_description": {
+          "clear_device_hum": "Standard Aus. Löscht nur die Messwerte. Natürlich oder Stark bleibt als Einstellung erhalten.",
+          "clear_ha_hum": "Standard Aus. Schaltet den Filter aus, wenn Angelernt gewählt ist. Andere Filter bleiben unverändert.",
+          "reset_audio": "Standard Aus. Setzt alle Tonwerte zurück und löscht beide Messungen."
+        }
+      },
+      "inventory": {
+        "title": "Geräte und Tasten",
+        "description": "Vorschau der Geräte und vorgemerkten Tasten.\n\n{inventory}",
+        "menu_options": {
+          "inventory_refresh": "Geräte neu einlesen",
+          "manual_functions": "Tasten hinzufügen und bearbeiten",
+          "assign_entrance": "Außenstellen zuordnen",
+          "action_filters": "Ereignisfilter",
+          "back": "Zurück zu den Einstellungen"
+        },
+        "menu_option_descriptions": {
+          "inventory_refresh": "Geräteliste erneut von der Station lesen.",
+          "manual_functions": "Tasten in Home Assistant anlegen, ändern oder entfernen.",
+          "assign_entrance": "Festlegen, welche Schlösser und Lichter zu einer Außenstelle gehören.",
+          "action_filters": "Nur Ereignisse melden, die auf dieser Station angefordert wurden."
+        }
+      },
+      "action_filters": {
+        "title": "Ereignisfilter",
+        "description": "Nur Ereignisse mit passendem Auftrag auf dieser Innenstation melden. Dazu zählen auch HA und Herstellerdienste. Bei fehlender Zuordnung können lokale Betätigungen entfallen. Türkontakte bleiben unverändert.",
+        "data": {
+          "local_door_events_only": "Nur lokale Türöffnerbefehle",
+          "local_light_events_only": "Nur lokale Treppenlichtbefehle",
+          "local_actuator_events_only": "Nur lokale Aktorbefehle",
+          "stair_light_seconds": "Treppenlichtdauer (Sekunden)"
+        },
+        "data_description": {
+          "local_door_events_only": "Standard Aus. Busmeldungen ohne eindeutigen lokalen Auftrag ausblenden.",
+          "local_light_events_only": "Standard Aus. Busmeldungen ohne eindeutigen lokalen Auftrag ausblenden.",
+          "local_actuator_events_only": "Standard Aus. Nur Aktorbefehle mit passendem Agentenauftrag oder lokalem Auftrag im Displayformat melden.",
+          "stair_light_seconds": "Standard 0 (aus). Schätzung nach einer Betätigung. Die echte Leuchtdauer bleibt unverändert."
+        }
+      },
+      "manual_functions": {
+        "title": "Tasten hinzufügen und bearbeiten",
+        "description": "Lege eine Taste an oder wähle eine zum Bearbeiten oder Entfernen. Die Konfiguration der Station bleibt unverändert.",
+        "data": {
+          "function": "Funktion"
+        },
+        "data_description": {
+          "function": "Standard Funktion hinzufügen."
+        }
+      },
+      "manual_function": {
+        "title": "Taste bearbeiten",
+        "description": "Verwende nur eine bekannte Anlagenadresse. Ein späterer Tastendruck kann eine echte Tür öffnen. Wenn du Adresse oder Funktion änderst, entfällt die Zuordnung.",
+        "data": {
+          "kind": "Funktion",
+          "name": "Name der Taste",
+          "address": "Vollständige Busadresse",
+          "remove": "Diese Funktion entfernen"
+        },
+        "data_description": {
+          "kind": "Standard Treppenlicht.",
+          "name": "Standard leer. Bis zu 63 Zeichen.",
+          "address": "Standard leer. Führende 1 oder 2 mit angeben. Licht beginnt mit 1, Aktor mit 2. Schnittstellen mit # nur bei Tür und Licht.",
+          "remove": "Standard Aus. Entfernt die Taste nur aus HA."
+        }
+      },
+      "assign_entrance": {
+        "title": "Tasten einer Außenstelle zuordnen",
+        "description": "Wähle die Außenstelle, deren Tasten du einrichten möchtest.",
+        "data": {
+          "entrance": "Außenstelle"
+        },
+        "data_description": {
+          "entrance": "Standard keine Auswahl. Prüfe die vollständige Adresse."
+        }
+      },
+      "assign_buttons": {
+        "title": "Außenstelle {address}",
+        "description": "Der Türöffner gilt auch für Aktionen dieser Außenstelle. Das Treppenlicht gilt für die Türklingelkarte. Mit „Keine“ hebst du die jeweilige Zuordnung auf.",
+        "data": {
+          "lock": "Türöffner",
+          "light": "Treppenlicht",
+          "actuator": "Aktor"
+        },
+        "data_description": {
+          "lock": "Standard Automatisch. Nutzt den passenden Türöffner der Station. Manuelle Türöffner ausdrücklich zuordnen.",
+          "light": "Standard Automatisch. Behält die Lichtwahl der Karte bei. Mehrere Außenstellen können dasselbe Licht nutzen.",
+          "actuator": "Standard Automatisch. Zeigt einen eindeutigen Aktor mit passender Adresse an der Kamera an. Der Türöffner bleibt unverändert."
+        }
+      },
+      "smart_home": {
+        "title": "Smart Home",
+        "description": "Seite aufklappen und Kacheln am Stift bearbeiten. Änderungen an einer Entität gelten auf allen Seiten.",
+        "data": {
+          "smart_home_wall_edit": "Bearbeiten am Wanddisplay erlauben",
+          "pages": "Seiten auf dem Display",
+          "add_room": "Raum hinzufügen",
+          "smart_home_access": "Bedienbare Schlösser und Alarmanlagen"
+        },
+        "data_description": {
+          "smart_home_wall_edit": "Standard ein. Jeder am Display kann HA-Entitäten suchen, zum Dashboard hinzufügen und dadurch bedienen. Schloss- und Alarmfreigaben bleiben geschützt; Türöffner-Knöpfe, Garagentore und alles, was als Knopf, Schalter, Abdeckung oder Skript angeboten wird, gehören nicht dazu. Änderungen gelten nach dem Speichern für alle.",
+          "pages": "Standard aktuelle Reihenfolge. Zum Sortieren ziehen. Über Hinzufügen eine Standardseite wählen oder einen eigenen Namen eingeben. Nach Bestätigung passende Entitäten wählen. Entfernen blendet Standardseiten aus und löscht eigene Seiten.",
+          "add_room": "Standard leer. Jeder ausgewählte Bereich wird zu einer Seite mit seinen Geräten.",
+          "smart_home_access": "Standard leer. Neue Alarmanlagen erscheinen unter „Alarm“, neue Schlösser ohne Kachel unter „Mehr“. Jeder am Display kann Aktionen bestätigen. Codes prüft die jeweilige Integration."
+        },
+        "sections": {
+          "display": {
+            "name": "Kopfzeile und Anzeige",
+            "data": {
+              "smart_home_weather": "Wetter oder Außentemperatur",
+              "smart_home_return_after": "Smart Home bei Inaktivität schließen",
+              "smart_home_online_maps": "Online-Straßenkarten",
+              "smart_home_assist": "Sprachassistent an der Station"
+            },
+            "data_description": {
+              "smart_home_weather": "Standard leer. Wetter oder Temperatursensor für die Kopfzeile.",
+              "smart_home_return_after": "Standard 1 Minute nach der letzten Berührung. Bei „Nie“ bleibt das Display an. Zurück, ein Ruf oder ein Verbindungsabbruch schließen Smart Home weiterhin.",
+              "smart_home_online_maps": "Standard aus. Bei geöffneter Karte, auch für Personen, erfährt OpenStreetMap den sichtbaren Kartenausschnitt und die IP-Adresse von Home Assistant. Lokale Karten haben Vorrang.",
+              "smart_home_assist": "Standard ein. Jeder am Display kann den gewählten Assistenten nutzen. Auch Home Assistant kann das Mikrofon bei geschlossenem Panel für Gespräche oder Fragen öffnen. Cloud-Dienste können Sprache und Text erhalten. Per Sprache bedienbar ist, was Home Assistant für Assist freigibt, standardmäßig auch Abdeckungen, Schalter und Lichter. Kein Aktivierungswort."
+            },
+            "description": "Standard Rückkehr nach einer Minute."
+          },
+          "shortcuts": {
+            "name": "Starttasten der Station",
+            "data": {
+              "smart_home_favourite": "Smart Home als ersten Favoriten einblenden",
+              "smart_home_slot": "Aktoradresse für Smart Home",
+              "smart_home_alarm_favourite": "Alarm als zweiten Favoriten anzeigen",
+              "smart_home_alarm_slot": "Aktoradresse für Alarm"
+            },
+            "data_description": {
+              "smart_home_favourite": "Standard Aus. Benötigt das Livebild und mindestens eine Kachel. Nur in einer HA-Instanz aktivieren.",
+              "smart_home_slot": "Standard 95. Eine freie Adresse verwenden.",
+              "smart_home_alarm_favourite": "Standard Aus. Benötigt den Smart-Home-Favoriten und eine Alarmanlage. Öffnet die Alarmseite, ohne scharf zu schalten.",
+              "smart_home_alarm_slot": "Standard 92. Eine zweite freie Adresse verwenden."
+            },
+            "description": "Standard aus. Freie Adressen wählen und Starttasten nur in einer HA-Instanz aktivieren."
+          },
+          "favorites": {
+            "name": "Favoriten",
+            "data": {
+              "favorites_items": "Kacheln"
+            },
+            "description": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+            "data_description": {
+              "favorites_items": "Standard wie am Wanddisplay. Zum Sortieren ziehen."
+            }
+          },
+          "lights": {
+            "name": "Licht",
+            "data": {
+              "lights_items": "Kacheln"
+            },
+            "description": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+            "data_description": {
+              "lights_items": "Standard wie am Wanddisplay. Zum Sortieren ziehen."
+            }
+          },
+          "shades": {
+            "name": "Beschattung",
+            "data": {
+              "shades_items": "Kacheln"
+            },
+            "description": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+            "data_description": {
+              "shades_items": "Standard wie am Wanddisplay. Zum Sortieren ziehen."
+            }
+          },
+          "climate": {
+            "name": "Klima",
+            "data": {
+              "climate_items": "Kacheln"
+            },
+            "description": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+            "data_description": {
+              "climate_items": "Standard wie am Wanddisplay. Zum Sortieren ziehen."
+            }
+          },
+          "more": {
+            "name": "Mehr",
+            "data": {
+              "more_items": "Kacheln"
+            },
+            "description": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+            "data_description": {
+              "more_items": "Standard wie am Wanddisplay. Zum Sortieren ziehen."
+            }
+          },
+          "room_0": {
+            "name": "{room_0}",
+            "data": {
+              "room_0_title": "Seitenname",
+              "room_0_items": "Kacheln",
+              "room_0_layout": "Seitenlayout"
+            },
+            "description": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+            "data_description": {
+              "room_0_title": "Standard aktueller Seitenname.",
+              "room_0_items": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+              "room_0_layout": "Standard aktuelles Layout. Raster, Symbol oder Karte ändern."
+            }
+          },
+          "room_1": {
+            "name": "{room_1}",
+            "data": {
+              "room_1_title": "Seitenname",
+              "room_1_items": "Kacheln",
+              "room_1_layout": "Seitenlayout"
+            },
+            "description": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+            "data_description": {
+              "room_1_title": "Standard aktueller Seitenname.",
+              "room_1_items": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+              "room_1_layout": "Standard aktuelles Layout. Raster, Symbol oder Karte ändern."
+            }
+          },
+          "room_2": {
+            "name": "{room_2}",
+            "data": {
+              "room_2_title": "Seitenname",
+              "room_2_items": "Kacheln",
+              "room_2_layout": "Seitenlayout"
+            },
+            "description": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+            "data_description": {
+              "room_2_title": "Standard aktueller Seitenname.",
+              "room_2_items": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+              "room_2_layout": "Standard aktuelles Layout. Raster, Symbol oder Karte ändern."
+            }
+          },
+          "room_3": {
+            "name": "{room_3}",
+            "data": {
+              "room_3_title": "Seitenname",
+              "room_3_items": "Kacheln",
+              "room_3_layout": "Seitenlayout"
+            },
+            "description": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+            "data_description": {
+              "room_3_title": "Standard aktueller Seitenname.",
+              "room_3_items": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+              "room_3_layout": "Standard aktuelles Layout. Raster, Symbol oder Karte ändern."
+            }
+          },
+          "room_4": {
+            "name": "{room_4}",
+            "data": {
+              "room_4_title": "Seitenname",
+              "room_4_items": "Kacheln",
+              "room_4_layout": "Seitenlayout"
+            },
+            "description": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+            "data_description": {
+              "room_4_title": "Standard aktueller Seitenname.",
+              "room_4_items": "Standard wie am Wanddisplay. Zum Sortieren ziehen.",
+              "room_4_layout": "Standard aktuelles Layout. Raster, Symbol oder Karte ändern."
+            }
+          },
+          "security": {
+            "name": "Alarmanlage",
+            "data": {
+              "security_items": "Alarmanlagen und Bereiche",
+              "smart_home_alarm_action": "Zusatzaktion über den offenen Sensoren",
+              "smart_home_alarmo": "Alarmo-Erweiterung"
+            },
+            "data_description": {
+              "security_items": "Standard leer. Die erste Anlage öffnet zuerst. Bedienrechte oben unter „Bedienbare Schlösser und Alarmanlagen“ vergeben.",
+              "smart_home_alarm_action": "Standard leer. Jeder am Display kann diese Aktion mit einem Tipp ohne PIN auslösen.",
+              "smart_home_alarmo": "Standard Aus. Zeigt Sensoren und Bereitschaft. Erlaubt bei freigegebenen Alarmo-Karten das Überspringen der Verzögerung und das Umgehen offener Sensoren."
+            },
+            "description": "Standard leer. Anlage und optionale Aktion über den offenen Sensoren wählen."
+          },
+          "video": {
+            "name": "TV und Kameras",
+            "data": {
+              "video_items": "Kameras",
+              "panel_camera_settings": "Anzeige und Quellen"
+            },
+            "data_description": {
+              "video_items": "Standard leer. Bis zu 16 Kameras, vier pro Ansicht. Jeder am Display kann die Bilder sehen.",
+              "panel_camera_settings": "Standard ohne Wiederholung. UniFi Protect und gespeicherte C300X-Vorschauen laden einmal. Vorschauen können Kameras aktivieren. Optional eine zweite Kamera als Substream auswählen. Gilt auch für Räume und Favoriten. Glätten gleicht ein unruhiges Livebild aus und zeigt es etwas später. Der Kameraton läuft über den Lautsprecher der Station, solange sie frei ist; der Lautsprecher-Knopf im Livebild schaltet ihn stumm."
+            },
+            "description": "Standard leer. Bis zu 16 Kameras oder Bilder wählen."
+          },
+          "energy": {
+            "name": "Energie",
+            "description": "Standard alle Ansichten an. Schalte nicht benötigte Ansichten aus; mindestens eine bleibt an.",
+            "data": {
+              "smart_home_energy_start": "Startansicht",
+              "smart_home_energy_overview": "Übersicht",
+              "smart_home_energy_profile": "Leistungsprofil",
+              "smart_home_energy_flow": "Leistungsfluss",
+              "smart_home_energy_balance": "Bilanz"
+            },
+            "data_description": {
+              "smart_home_energy_start": "Standard ist die Übersicht. Ist die Startansicht ausgeschaltet, öffnet sich die erste aktive Ansicht.",
+              "smart_home_energy_overview": "Standard an.",
+              "smart_home_energy_profile": "Standard an.",
+              "smart_home_energy_flow": "Standard an. Jeder am Display sieht Bereichs- und Gerätenamen mit ihren Werten.",
+              "smart_home_energy_balance": "Standard an."
+            }
+          },
+          "visitors": {
+            "name": "Besucher",
+            "data": {
+              "smart_home_missed_only": "Nur verpasste Besuche"
+            },
+            "data_description": {
+              "smart_home_missed_only": "Standard aus. Filtert nur die Besucherseite."
+            },
+            "description": "Standard ein. Alle oder nur verpasste Besuche anzeigen."
+          },
+          "scripts": {
+            "data": {
+              "smart_home_tile_scripts": "Zugewiesene Skripte"
+            },
+            "data_description": {
+              "smart_home_tile_scripts": "Standard leer. Bis zu acht Skripte pro Kachel. Jeder am Display kann sie ausführen. Nur Skripte ohne Pflichtfelder auswählen."
+            },
+            "name": "Skripte für Kacheln",
+            "description": "Standard ohne Skripte. Ergänze Schaltflächen in der Detailansicht einer Kachel."
+          },
+          "import_tiles": {
+            "data": {
+              "dashboard": "Dashboard"
+            },
+            "data_description": {
+              "dashboard": "Standard leer. Wähle ein Dashboard und bestätige das Formular. Im nächsten Schritt wählst du die Kacheln aus. Füge die Entitäten separat auf der gewünschten Seite hinzu."
+            },
+            "name": "Dashboard-Kacheln übernehmen",
+            "description": "Standard ohne Import. Übernimm Kacheleinstellungen aus einem Dashboard."
+          }
+        }
+      },
+      "stop_ram": {
+        "title": "RAM-Modus beenden",
+        "description": "Den Agenten entfernen und diesen HA-Eintrag deaktivieren? Die RAM-Kopie bleibt bis zum manuellen Neustart der Station aktiv. Dann gehen die darin gespeicherten Änderungen und Aufnahmen verloren. Andere HA-Instanzen können den Agenten erneut starten.",
+        "data": {
+          "confirm_stop": "Agent entfernen und ungespeicherte Änderungen verwerfen"
+        },
+        "data_description": {
+          "confirm_stop": "Standard Aus. Diese Aktion wird sofort ausgeführt."
+        }
+      },
+      "system": {
+        "title": "System und Wartung",
+        "menu_options": {
+          "connection": "Stationssoftware",
+          "storage": "Speicher und Flash-Schutz",
+          "stop_ram": "RAM-Modus beenden",
+          "back": "Zurück zu den Einstellungen"
+        },
+        "menu_option_descriptions": {
+          "connection": "Agent aktualisieren, temporäre Einstellungen und Internetprüfung ändern.",
+          "storage": "Speicherort für Aufnahmen, WLAN-Einstellungen und Protokolle wählen.",
+          "stop_ram": "Entfernt den Agenten und deaktiviert den Eintrag sofort nach Bestätigung."
+        }
+      },
+      "storage": {
+        "title": "Speicher und Flash-Schutz",
+        "description": "Die Auswahl gilt, sobald der RAM-Schutz nach dem nächsten Stationsneustart startet. Änderungen im RAM gehen beim Neustart verloren.",
+        "data": {
+          "visitor_recording_storage": "Besucheraufnahmen",
+          "wifi_settings_on_device": "WLAN-Einstellungen auf dem Gerät speichern",
+          "station_logs_on_device": "Protokolle auf der Station speichern"
+        },
+        "data_description": {
+          "visitor_recording_storage": "Standard Gerätespeicher. Neue Aufnahmen im RAM gehen beim Neustart verloren. Beim Start mit leerem Archiv bleiben ältere Aufnahmen verborgen.",
+          "wifi_settings_on_device": "Standard Ein. Ein an der Station eingerichtetes WLAN ist nach ihrem Neustart noch da. Änderungen gelten nach dem nächsten Neustart der Station.",
+          "station_logs_on_device": "Standard Ein. Gespeicherte Protokolle bleiben nach dem Neustart lesbar. Änderungen gelten ab dem nächsten Neustart der Station."
+        }
+      },
+      "stt": {
+        "title": "Nachrichten in Text umwandeln",
+        "description": "Der gewählte Dienst kann Daten an die Cloud senden. Lass das Feld leer, um die Funktion auszuschalten.",
+        "data": {
+          "stt_entity": "Dienst für Spracherkennung"
+        },
+        "data_description": {
+          "stt_entity": "Standard Aus. Schreibt Klingelaufnahmen und neue Videonachrichten in der Sprache von Home Assistant als Text auf."
+        }
+      },
+      "tile_import": {
+        "title": "Dashboard-Kacheln übernehmen",
+        "description": "Prüfe vor dem Speichern die Aktionen. Jeder am Panel kann die übernommenen Tasten und Skripte verwenden. Bisherige Einstellungen der ausgewählten Entitäten werden ersetzt.",
+        "data": {
+          "tiles": "Kacheln",
+          "disable_unsupported": "Nicht unterstützte Gesten abschalten"
+        },
+        "data_description": {
+          "tiles": "Standard leer. Wähle eine Kachel pro Entität. Bestätige ohne Auswahl, um ohne Import zurückzukehren.",
+          "disable_unsupported": "Standard aus. Bei ⚠ werden die aufgeführten Gesten auf dem Panel auf „Keine Aktion“ gesetzt. Alle anderen Aktionen bleiben erhalten."
+        }
+      },
+      "done": {
+        "title": "Änderungen übernehmen?",
+        "description": "Home Assistant lädt die Integration neu. Es kann einen Moment dauern, bis alle Änderungen übertragen sind und die Station wieder bereit ist. Display und Rufdienst können kurz ausfallen.",
+        "data": {
+          "apply": "Änderungen übernehmen"
+        },
+        "data_description": {
+          "apply": "Standard Aus. Ohne Bestätigung kehrst du zum Menü zurück."
+        }
+      },
+      "retry_save": {
+        "title": "Ruf oder Video aktiv",
+        "description": "Deine Änderungen sind vorgemerkt. Wähle nach Sitzungsende erneut „Fertig“."
+      },
+      "panel_card": {
+        "title": "Seiteneinstellungen",
+        "description": "„{page}“ bearbeiten. Änderungen werden mit Abschluss der Konfiguration übernommen.",
+        "data": {
+          "show_name": "Name anzeigen",
+          "show_icon": "Symbol anzeigen",
+          "show_state": "Zustand anzeigen",
+          "hours": "Verlauf in Stunden",
+          "zoom": "Maximale Zoomstufe beim Öffnen",
+          "light": "Heller Kartenhintergrund",
+          "tiles": "Lokale Kartenkacheln verwenden",
+          "attribution": "Quellenangabe",
+          "twelve": "12-Stunden-Format",
+          "hide_date": "Datum ausblenden",
+          "clock": "Uhr am Anfang",
+          "children": "Karten in dieser Ansicht",
+          "aggregate": "Stundenwerte",
+          "analog": "Analoge Uhr",
+          "min": "Minimum",
+          "max": "Maximum",
+          "yellow": "Gelb ab",
+          "red": "Rot ab",
+          "image": "Hintergrundbild",
+          "positions": "Positionen im Bild",
+          "content": "Seitentext",
+          "entity": "Entität prüfen",
+          "state": "Anzeigen bei Zustand",
+          "invert": "Bedingung umkehren",
+          "area_controls": "Schalter anzeigen",
+          "green": "Grün ab",
+          "needle": "Zeiger",
+          "face": "Zifferblatt",
+          "ticks": "Teilstriche",
+          "hide_border": "Rand ausblenden",
+          "seconds": "Sekunden anzeigen",
+          "time_zone": "Zeitzone",
+          "bars": "Säulendiagramm",
+          "above": "Über",
+          "below": "Unter",
+          "rules": "Weitere Bedingungen",
+          "match_any": "Eine Bedingung genügt",
+          "content_layout": "Anzeigen als",
+          "segments": "Farbbereiche",
+          "unit": "Einheit",
+          "color": "Grundfarbe"
+        },
+        "data_description": {
+          "show_name": "Standard an. Mindestens ein Feld muss sichtbar bleiben.",
+          "show_icon": "Standard an. Mindestens ein Feld muss sichtbar bleiben.",
+          "show_state": "Standard an. Mindestens ein Feld muss sichtbar bleiben.",
+          "hours": "Standard 24 Stunden für Statistiken, 6 für Verlauf und Aktivität, 0 für Karten. Maximal 24 Stunden. Null blendet Wege aus.",
+          "zoom": "Standard 16. Die Karte zeigt alle ausgewählten Orte zusammen.",
+          "light": "Standard aus.",
+          "tiles": "Standard aus. Lokale PNG-Dateien bereitstellen und unten die Quellenangabe eintragen.",
+          "attribution": "Standard leer. Für lokale Kartenkacheln erforderlich, bis zu 64 Zeichen.",
+          "twelve": "Standard aus. Nur bei Digitaluhr.",
+          "hide_date": "Standard aus. Nur bei Digitaluhr.",
+          "clock": "Standard aus. Fügt eine Uhr vor der ersten Karte ein.",
+          "children": "Standard Entitätskarte. Bei Bedarf pro Entität eine andere Karte auswählen.",
+          "aggregate": "Standard Mittelwert der Stundenmittelwerte für den Einzelwert, automatisch für das Diagramm. Änderung verwendet Zählerstände.",
+          "analog": "Standard aus. Aktivieren, um Zeiger anzuzeigen.",
+          "min": "Standard 0. Muss kleiner als das Maximum sein.",
+          "max": "Standard 100.",
+          "yellow": "Standard leer. Optionale Warnschwelle.",
+          "red": "Standard leer. Hier beginnt der rote Bereich.",
+          "image": "Standard leer. Eine Bildentität auswählen.",
+          "positions": "Standard automatisch. Jede ausgewählte Entität einmal in Prozent der Bildgröße platzieren.",
+          "content": "Standard leer. Bis zu 1024 Zeichen. Einen ausgewählten Wert über die Entitäts-ID in geschweiften Klammern einfügen.",
+          "entity": "Standard leer. Nur für den direkten Vergleich mit einem Zustand oder Grenzwert erforderlich.",
+          "state": "Standard leer. Einen oder mehrere Rohwerte mit Komma trennen, z. B. on, open.",
+          "invert": "Standard aus. Aktivieren, um den Inhalt bei abweichendem Zustand anzuzeigen.",
+          "area_controls": "Standard leer. Erlaubt allen am Panel das direkte Schalten der ausgewählten festen Entitäten.",
+          "green": "Standard leer. Hier beginnt der grüne Bereich.",
+          "needle": "Standard aus. Zeigt einen Zeiger und farbige Bereiche.",
+          "face": "Standard ohne Ziffern. Nur für analoge Uhren.",
+          "ticks": "Standard jede Minute. Nur für analoge Uhren.",
+          "hide_border": "Standard aus. Nur für analoge Uhren.",
+          "seconds": "Standard aus. Aktualisiert die sichtbare Uhr jede Sekunde.",
+          "time_zone": "Standard ist die Zeitzone von Home Assistant.",
+          "bars": "Standard aus. Zeigt Stundenwerte als Säulen statt als Linien.",
+          "above": "Standard leer. Größer als diese Zahl. Bei bedingten Seiten geht auch eine ausgewählte Entitäts-ID.",
+          "below": "Standard leer. Kleiner als diese Zahl. Bei bedingten Seiten geht auch eine ausgewählte Entitäts-ID.",
+          "rules": "Standard leer. Die Regeln können auch allein verwendet werden. Insgesamt bis zu 16 Bedingungen.",
+          "match_any": "Standard aus. Sonst müssen alle Bedingungen zutreffen.",
+          "content_layout": "Standard ist die Entitätenliste.",
+          "segments": "Standard leer. Ersetzt die drei Schwellen. Eine Beschriftung ersetzt den Messwert.",
+          "unit": "Standard von der Entität. Ändert nur das Kürzel ohne Umrechnung.",
+          "color": "Standard automatisch. Ohne Schwellen ist eine Farbe wie #0099ff möglich."
+        }
+      },
+      "video_channel": {
+        "data": {
+          "free_channel": "Videokanal bei eingeschaltetem Bildschirm freigeben"
+        },
+        "data_description": {
+          "free_channel": "Gerätestandard Aus. Sinnvoll nur mit mehreren Innenstationen am selben Bus. Firmware 1.2.1 mit Livebild. Wird der Bildschirm wach, belegt die Station den Videokanal nicht mehr, sodass andere Stationen und Home Assistant eine Ansicht starten können. Eine laufende Ansicht oder ein Gespräch blockiert weiter wie bisher. Beim Speichern startet die Station ihre Ruf-Dienste einmal neu, wenn sie frei ist. Bei leuchtendem Bildschirm eingeschaltet, wirkt es erst, nachdem der Bildschirm das nächste Mal dunkel wird."
+        },
+        "title": "Mehrere Innenstationen"
+      },
+      "video": {
+        "title": "Video",
+        "description": "Aktiviere das Livebild für Bildqualität, Besucherbilder und Ton. Das Rufziel wählst du auf der Geräteseite der Station.",
+        "menu_options": {
+          "features": "Livebild",
+          "picture_quality": "Bildqualität",
+          "visitor_snapshot": "Besucherbilder",
+          "video_channel": "Mehrere Innenstationen",
+          "back": "Zurück zu den Einstellungen"
+        },
+        "menu_option_descriptions": {
+          "features": "Livebild und Home Call ein- oder ausschalten.",
+          "picture_quality": "Auflösung, Bildrate und Nachterkennung.",
+          "visitor_snapshot": "Zeitpunkt, Qualität und Aufbewahrung. Benötigt Livebild.",
+          "video_channel": "Videokanal bei eingeschaltetem Display freigeben."
+        }
+      },
+      "speech_ai": {
+        "title": "Sprache und KI",
+        "menu_options": {
+          "speech": "Schnellantworten und Ansagen",
+          "stt": "Nachrichten in Text umwandeln",
+          "ai": "Besucherbilder beschreiben",
+          "back": "Zurück zu den Einstellungen"
+        },
+        "menu_option_descriptions": {
+          "speech": "Sprachdienst, Sprache und Lautstärkeausgleich.",
+          "stt": "Spracherkennung für Klingelaufnahmen und Videonachrichten wählen.",
+          "ai": "Dienst und Anweisungen für die Bildbeschreibung wählen."
+        },
+        "description": "Wähle nur die gewünschten Dienste aus. Prüfe, wo sie Texte, Aufnahmen oder Bilder verarbeiten."
+      },
+      "panel_add": {
+        "title": "{page} hinzufügen",
+        "description": "Kacheln in Anzeigereihenfolge wählen. Du kannst sie bis zum Abschluss ändern.",
+        "data": {
+          "entities": "Entitäten",
+          "layout": "Seitenlayout"
+        },
+        "data_description": {
+          "entities": "Standard gespeicherte Auswahl. Standardseiten benötigen mindestens eine Entität. Raumseiten übernehmen auch automatisch Geräte aus dem Bereich.",
+          "layout": "Standard Kacheln mit 4 Spalten und 2 Zeilen. Feste Layouts ignorieren das Raster."
+        }
+      },
+      "done_storage": {
+        "title": "Änderungen übernehmen?",
+        "description": "Die Speichereinstellungen gelten erst nach einem manuellen Neustart der Station. Home Assistant startet die Station nicht neu.",
+        "data": {
+          "apply": "Änderungen übernehmen"
+        },
+        "data_description": {
+          "apply": "Standard Aus. Ohne Bestätigung kehrst du zum Menü zurück."
+        }
+      },
+      "done_with_storage": {
+        "title": "Änderungen übernehmen?",
+        "description": "Home Assistant lädt die Integration neu. Es kann einen Moment dauern, bis alle Änderungen übertragen sind und die Station wieder bereit ist. Display und Rufdienst können kurz ausfallen.\n\nDie Speichereinstellungen gelten erst nach einem manuellen Neustart der Station. Home Assistant startet die Station nicht neu.",
+        "data": {
+          "apply": "Änderungen übernehmen"
+        },
+        "data_description": {
+          "apply": "Standard Aus. Ohne Bestätigung kehrst du zum Menü zurück."
+        }
+      }
+    },
+    "error": {
+      "invalid_picture_size": "Eine der aufgeführten Größen oder den Standard der Station wählen.",
+      "invalid_stream_fps": "Eine ganze Bildrate von 1 bis 30 eingeben oder das Feld leer lassen.",
+      "invalid_stream_bitrate": "Eine ganze Bitrate von 100 bis 30720 kbit/s eingeben oder das Feld leer lassen.",
+      "invalid_snapshot_option": "Eine ganze Zahl im angegebenen Bereich eingeben oder das Feld leer lassen.",
+      "tts_language_unsupported": "Die ausgewählte Sprachausgabe unterstützt diese Sprache nicht.",
+      "ai_task_entity_missing": "Der gewählte Dienst für Bildbeschreibungen ist nicht verfügbar.",
+      "ai_instructions_too_long": "Die Anweisungen sind zu lang (höchstens 1000 Zeichen).",
+      "stt_entity_missing": "Der gewählte Dienst für Spracherkennung ist nicht verfügbar.",
+      "tts_engine_missing": "Der gewählte Dienst für Sprachausgabe ist nicht verfügbar.",
+      "invalid_door_sound": "Eine ganze Zahl von 0 bis 24 eingeben.",
+      "invalid_mic_gain": "Eine ganze Zahl von −12 bis +12 dB wählen.",
+      "calibration_view": "Öffne zuerst ein Haustür-Livebild mit Ton.",
+      "calibration_busy": "Es läuft bereits eine Messung.",
+      "calibration_wait": "Messung läuft. Nach 12 Sekunden erneut bestätigen.",
+      "calibration_changed": "Audioänderungen speichern und die Haustüransicht neu starten.",
+      "invalid_audio_choice": "Eine der angebotenen Audioeinstellungen auswählen.",
+      "invalid_noise_strength": "Eine ganze Zahl von 1 bis 24 wählen.",
+      "invalid_picture_mode": "Wähle ein Bildprofil.",
+      "invalid_picture_threshold": "Gib eine ganze Zahl von 1 bis 99 ein.",
+      "invalid_encoder_option": "Gib eine ganze Zahl im angegebenen Bereich ein.",
+      "invalid_function": "Wähle eine Funktion und gib einen Namen mit 1–63 druckbaren Zeichen an.",
+      "invalid_address": "Prüfe die vollständige Busadresse für diese Funktion.",
+      "duplicate_function": "Eine andere Taste nutzt diese Adresse bereits.",
+      "reserved_address": "Die Station belegt diese Adresse bereits. Prüfe die Geräteliste.",
+      "function_limit": "Du kannst bis zu 16 Tasten ergänzen.",
+      "lock_assigned": "Entferne zuerst die feste Zuordnung an der anderen Außenstelle.",
+      "panel_temperature": "Wähle eine Wetterentität oder einen Temperatursensor.",
+      "invalid_tile_scripts": "Prüfe die Skripte. Pro Kachel sind bis zu acht verschiedene Namen mit je 1–24 Zeichen möglich, insgesamt 64 Zuordnungen.",
+      "tile_empty": "Keine gespeicherten Kacheln gefunden. Wähle ein anderes Dashboard.",
+      "tile_import_invalid": "Nichts übernommen. Prüfe doppelte Entitäten, zwischenzeitliche Änderungen, nicht unterstützte Felder oder Aktionen mit anderen Zielen.",
+      "tile_invisible": "Zeige mindestens den Namen, das Symbol, den Zustand oder das Kamerabild der Kachel an.",
+      "tile_settings": "Prüfe doppelte Entitäten, passende Funktionen, Gesten und Code. Bei vertikalem Layout müssen Funktionen unten stehen. Zustandsfilter benötigen mindestens einen Wert.",
+      "panel_selection": "Prüfe die Seiteneinstellungen. Wähle bis zu 16 verschiedene Entitäten auf Standard- und Rasterseiten oder 8 bei anderen Layouts. Haupt- und Ersatzkamera müssen verschieden sein. Eigene Seiten brauchen eindeutige Namen von 1–22 Zeichen.",
+      "panel_live_view": "Aktiviere zuerst das Livebild unter Video → Livebild.",
+      "panel_files": "Der Smart-Home-Starter fehlt oder passt nicht. Installiere die vollständige Integration.",
+      "panel_access_slot": "Kein freier Platz. Entferne eine Kachel unter „Alarm“ oder „Mehr“.",
+      "disable_favourite": "Deaktiviere zuerst den Smart-Home-Favoriten unter Smart Home → Starttasten der Station.",
+      "panel_card_invalid": "Bitte Seitenoptionen, Wertebereiche und Pflichtfelder prüfen. Jede Bildposition braucht eine andere Entität.",
+      "panel_address": "Zwei verschiedene freie Aktoradressen von 1 bis 95 wählen.",
+      "alarm_favourite": "Zuerst eine Alarmanlage auswählen und den Smart-Home-Favoriten aktivieren.",
+      "panel_alarm_required": "Wähle für die Zusatzaktion eine Alarmanlage aus.",
+      "panel_items": "Wähle passende Entitäten. Bis zu 16 verschiedene Entitäten für Raster und Standardseiten, sonst bis zu 8.",
+      "panel_page_name": "Wähle eindeutige Namen mit 1–22 Zeichen und höchstens fünf eigene Seiten einschließlich Räumen."
+    },
+    "abort": {
+      "inventory_unavailable": "Lies vor dem Bearbeiten die Geräteliste neu ein.",
+      "inventory_changed": "Die Geräteliste hat sich geändert. Öffne die Einstellungen erneut.",
+      "no_entrances": "Noch keine Außenstelle erkannt.",
+      "ram_stopped": "Agent entfernt. Der RAM-Schutz bleibt bis zum manuellen Neustart aktiv.",
+      "ram_busy": "Anruf, Livebild oder Installation aktiv. Versuche es anschließend erneut.",
+      "ram_stop_failed": "Entfernen nicht bestätigt. Prüfe den HA-Eintrag und die Station.",
+      "options_changed": "Die Einstellungen wurden gleichzeitig geändert. Öffne den Dialog erneut."
+    }
+  },
+  "issues": {
+    "frontend_card_setup_hint": {
+      "title": "{entry_title}: Dashboard-Karte hinzufügen",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "{entry_title}: Dashboard-Karte einrichten",
+            "description": "Klingle einmal an jedem Eingang, bevor du die Dashboard-Karten anlegst. Außenstellen, die in der Station nicht hinterlegt sind, können in Home Assistant erst nach dem ersten Klingeln erscheinen. Prüfe in der Geräteliste der Integration, ob alle Eingänge angezeigt werden. Erkennt die Station später einen weiteren Eingang, bietet Home Assistant diese Reparatur erneut an. Karten werden nicht automatisch hinzugefügt.\n\nWähle ein Dashboard und eine Ansicht für die C3X2-Stationskarte (Vorschlag: {dashboard_path}). Du kannst für jeden weiteren Eingang eine eigene Karte hinzufügen. Das Dashboard ändert sich erst nach deiner Bestätigung.",
+            "menu_options": {
+              "confirm": "Karte erstellen oder aktualisieren",
+              "ignore": "Diesen Hinweis ignorieren"
+            }
+          },
+          "confirm": {
+            "title": "{entry_title}: Dashboard-Karte erstellen oder aktualisieren",
+            "description": "Weitere Eingänge: {additional_units}.\n\nWähle ein Dashboard im Speichermodus für die C3X2-Stationskarte von {entry_title}. Zusätzliche Karten sind standardmäßig ausgewählt.\n\nKlingle einmal an jedem Eingang, bevor du die Dashboard-Karten anlegst. Außenstellen, die in der Station nicht hinterlegt sind, können in Home Assistant erst nach dem ersten Klingeln erscheinen. Prüfe in der Geräteliste der Integration, ob alle Eingänge angezeigt werden.",
+            "data": {
+              "dashboard_path": "Dashboard",
+              "view_path": "Pfad der Ansicht",
+              "include_unit_cards": "Karten für weitere Eingänge hinzufügen"
+            }
+          }
+        },
+        "error": {
+          "station_device_missing": "Home Assistant konnte die Station für diesen Eintrag nicht finden.",
+          "lovelace_config_invalid": "Home Assistant kann die Einstellungen dieses Dashboards nicht speichern.",
+          "lovelace_storage_unavailable": "Es ist kein Dashboard im Speichermodus verfügbar. YAML-Dashboards müssen manuell bearbeitet werden.",
+          "lovelace_unavailable": "Das Dashboard ist noch nicht verfügbar."
+        },
+        "abort": {
+          "entry_not_loaded": "Der Eintrag von BTicino C3X2 ist nicht geladen."
+        }
+      }
+    },
+    "ssh_host_key_changed": {
+      "title": "{entry_title}: Der SSH-Hostschlüssel der Station hat sich geändert",
+      "description": "Die Station unter {host} zeigt einen anderen SSH-Hostschlüssel als den bei der Einrichtung gespeicherten, deshalb meldet sich Home Assistant nicht an. Wenn du die Station zurückgesetzt hast, öffne die Integration, wähle **Neu konfigurieren** und bestätige den aktuellen Zugang der Station; dabei wird der neue Hostschlüssel gespeichert. Eine getauschte Station ist eine andere Station: Lösche diesen Eintrag und füge die neue hinzu. Wenn du nichts an der Station geändert hast, prüfe zuerst das Netzwerk."
+    },
+    "agent_tls_key_missing": {
+      "title": "{entry_title}: TLS-Schlüssel fehlt oder ist ungültig",
+      "description": "Öffne unter **Einstellungen → Geräte & Dienste → BTicino C3X2** das Menü des Eintrags für {host}. Wähle **Neu konfigurieren** und bestätige den SSH-Zugang zur Station. Home Assistant erstellt einen neuen TLS-Schlüssel. Deine Einstellungen bleiben erhalten."
+    },
+    "station_identity_changed": {
+      "title": "{entry_title}: Unter {host} antwortet eine andere Station",
+      "description": "Das Gerät unter {host} meldet sich als eine andere Station als die, für die dieser Eintrag eingerichtet wurde. An ihm wird nichts geändert. Hat die Station eine neue Adresse, öffne die Integration und wähle **Neu konfigurieren** mit der neuen Adresse. Eine andere Station fügst du als neuen Eintrag hinzu."
+    },
+    "agent_version_mismatch": {
+      "title": "{entry_title}: Auf der Station läuft Agent {running}",
+      "description": "Die Integration liefert Agent {shipped} mit, auf der Station läuft aber Agent {running}, weil **Konfigurieren > System und Wartung > Stationssoftware > Agenten auf der Station aktuell halten** ausgeschaltet ist. Der laufende Agent bleibt in Gebrauch. Schalte die Option ein und lade den Eintrag neu, um den mitgelieferten Agent zu installieren; ein Neustart der Station installiert ihn ebenfalls."
+    },
+    "flash_critical": {
+      "title": "Kritischer Flash-Zustand bei {entry_title}",
+      "description": "Die eMMC meldet nur noch wenige Reserveblöcke. Sichere die Stationskonfiguration und prüfe mit dem Kundendienst, ob ein Austausch erforderlich ist."
+    },
+    "media_setup": {
+      "title": "Medieneinstellungen für {entry_title} prüfen",
+      "description": "Start fehlgeschlagen ({reason}). Bei unknown_unit die Außenstelle prüfen, bei Routen- oder UDP-Fehlern die Netzwerkroute von HA und bei fehlenden Medienkomponenten die Installation von Integration und Agent. Nach erfolgreichem Bildempfang verschwindet dieser Hinweis."
+    }
+  },
+  "selector": {
+    "power_start": {
+      "options": {
+        "overview": "Übersicht",
+        "profile": "Leistungsprofil",
+        "flow": "Leistungsfluss",
+        "balance": "Bilanz"
+      }
+    },
+    "picture_size": {
+      "options": {
+        "station_default": "Gerätestandard",
+        "1920x1080": "1920×1080 · 16:9",
+        "960x576": "960×576 · 5:3",
+        "800x480": "800×480 · 5:3",
+        "720x576": "720×576 · 5:4",
+        "688x480": "688×480 · 43:30",
+        "640x480": "640×480 · 4:3",
+        "640x384": "640×384 · 5:3",
+        "400x288": "400×288 · 25:18"
+      }
+    },
+    "inventory_text": {
+      "options": {
+        "actuator": "Aktor",
+        "tvcc": "Überwachungskamera",
+        "internal_intercom": "Interne Sprechverbindung",
+        "external_intercom": "Externe Sprechverbindung",
+        "entrance": "Außenstelle",
+        "lock": "Türöffner",
+        "light": "Treppenlicht",
+        "general": "Sammelruf",
+        "pager": "Durchsage",
+        "station": "Busadresse der Innenstation",
+        "configured": "Auf der Station eingerichtet",
+        "default": "Standard",
+        "seen": "Durch Rufe erkannte Außenstellen",
+        "empty": "Keine unterstützten sichtbaren Funktionen eingerichtet.",
+        "unavailable": "Geräteliste derzeit nicht verfügbar.",
+        "stale": "Aktualisierung ausstehend oder fehlgeschlagen. Die letzte bekannte Liste wird angezeigt.",
+        "add": "Funktion hinzufügen",
+        "manual": "In Home Assistant ergänzt",
+        "auto": "Automatisch",
+        "none": "Keine",
+        "blocked": "Nicht verfügbar oder belegt"
+      }
+    },
+    "capture_mode": {
+      "options": {
+        "ring": "Klingelruf",
+        "on_demand": "Liveaufnahme ohne Klingeln"
+      }
+    },
+    "door_hum_filter": {
+      "options": {
+        "off": "Aus (Gerätestandard)",
+        "natural": "Natürlich · Station (Standard)",
+        "strong": "Stark · Station",
+        "precise": "Präzise · HA",
+        "adaptive": "Adaptiv · HA",
+        "learned": "Angelernt je Außenstelle · HA",
+        "measured": "Eingemessen · HA"
+      }
+    },
+    "door_noise_mode": {
+      "options": {
+        "station": "Station (Gerätestandard)",
+        "speech": "Sprache schonen · Station (Standard)",
+        "spectral": "Spektral in HA",
+        "off": "Aus"
+      }
+    },
+    "door_voice_mode": {
+      "options": {
+        "off": "Aus (Gerätestandard)",
+        "presence": "Stimmen hervorheben · Station (Standard)",
+        "dynamic": "Dynamisch · HA"
+      }
+    },
+    "door_level_mode": {
+      "options": {
+        "off": "Aus (Gerätestandard)",
+        "agc20": "Station · leiser (−20 dB)",
+        "agc18": "Station · mittel (−18 dB)",
+        "agc16": "Station · lauter (−16 dB)",
+        "compressor": "Home Assistant · Kompressor mit Spitzenbegrenzung"
+      }
+    },
+    "mic_level_mode": {
+      "options": {
+        "browser": "Browserautomatik (Standard)",
+        "off": "Aus",
+        "limiter": "Nur Spitzen begrenzen · HA",
+        "compressor": "Kompressor mit Spitzenbegrenzung · HA"
+      }
+    },
+    "door_loss_mode": {
+      "options": {
+        "off": "Aus",
+        "fec": "Mitgesendete Ersatzdaten nutzen",
+        "plc": "Fehlenden Ton ergänzen",
+        "both": "Ersatzdaten nutzen, sonst Ton ergänzen (Standard)"
+      }
+    },
+    "picture_mode": {
+      "options": {
+        "shared": "Gemeinsam",
+        "day": "Tag",
+        "night": "Nacht",
+        "auto": "Automatisch"
+      }
+    },
+    "visitor_recording_storage": {
+      "options": {
+        "device": "Gerätespeicher (dauerhaft, Standard)",
+        "ram_empty": "RAM – leer starten",
+        "ram_copy": "RAM – bestehende Aufnahmen übernehmen"
+      }
+    },
+    "station_patches": {
+      "options": {
+        "wlan-keepalive": "WLAN-Verbindung aufrechterhalten"
+      }
+    },
+    "picture_control": {
+      "options": {
+        "brightness": "Helligkeit",
+        "contrast": "Kontrast",
+        "saturation": "Farbsättigung",
+        "sharpness": "Schärfe",
+        "hue": "Farbton"
+      }
+    },
+    "intercom_direction": {
+      "options": {
+        "incoming": "Eingehend",
+        "outgoing": "Ausgehend"
+      }
+    },
+    "intercom_kind": {
+      "options": {
+        "internal": "Interner Ruf",
+        "external": "Externer Ruf",
+        "general": "Sammelruf",
+        "pager": "Durchsage"
+      }
+    },
+    "intercom_phase": {
+      "options": {
+        "ringing": "Ruft",
+        "ended": "Beendet"
+      }
+    },
+    "smart_home_return_after": {
+      "options": {
+        "15": "15 Sekunden",
+        "30": "30 Sekunden",
+        "60": "1 Minute",
+        "120": "2 Minuten",
+        "300": "5 Minuten",
+        "600": "10 Minuten",
+        "900": "15 Minuten",
+        "1800": "30 Minuten",
+        "0": "Nie"
+      }
+    },
+    "panel_tabs": {
+      "options": {
+        "favorites": "Favoriten",
+        "lights": "Licht",
+        "shades": "Beschattung",
+        "climate": "Klima",
+        "more": "Mehr",
+        "alarm": "Alarm",
+        "cameras": "TV und Kameras",
+        "energy": "Energie",
+        "visitors": "Besucherverlauf"
+      }
+    },
+    "panel_room": {
+      "fields": {
+        "name": {
+          "name": "Seitenname",
+          "description": "Standard leer. Standardseite wählen oder eigenen Namen eingeben."
+        },
+        "icon": {
+          "name": "Symbol",
+          "description": "Standard Wohnzimmer."
+        },
+        "card": {
+          "name": "Seitentyp",
+          "description": "Standard Kacheln. Auf der Karte sehen alle am Display die Standorte."
+        },
+        "columns": {
+          "name": "Spalten",
+          "description": "Standard 4. Wähle 1 bis 4 Spalten."
+        },
+        "rows": {
+          "name": "Zeilen",
+          "description": "Standard 2. Wähle 1 bis 4 Zeilen."
+        },
+        "edit_card": {
+          "name": "Karteneinstellungen bearbeiten",
+          "description": "Standard ein für neue Seiten. Öffnet zusätzliche Einstellungen, falls vorhanden."
+        }
+      }
+    },
+    "panel_icons": {
+      "options": {
+        "sofa": "Wohnzimmer",
+        "bed": "Schlafzimmer",
+        "bath": "Bad",
+        "pot": "Küche",
+        "leaf": "Garten",
+        "garage": "Garage",
+        "bolt": "Energie",
+        "chart": "Diagramm",
+        "shield": "Sicherheit",
+        "star": "Stern"
+      }
+    },
+    "event_source": {
+      "options": {
+        "agent": "Stationsagent (inkl. HA)",
+        "station": "Innenstation",
+        "service": "Herstellerdienst",
+        "bus": "Bus",
+        "unknown": "Unbekannt",
+        "ha": "Home Assistant",
+        "app": "Hersteller-App",
+        "display": "Stationsdisplay"
+      }
+    },
+    "call_destination": {
+      "options": {
+        "ha": "Home Assistant",
+        "app": "Hersteller-App"
+      }
+    },
+    "panel_camera_settings": {
+      "fields": {
+        "interval": {
+          "name": "Vorschauintervall (0 = keine Wiederholung)"
+        },
+        "mode": {
+          "name": "Wiedergabe"
+        },
+        "primary": {
+          "name": "Hauptkamera"
+        },
+        "alternate": {
+          "name": "Alternative Quelle"
+        },
+        "smooth": {
+          "name": "Livebild glätten (etwa 0,15 s später)"
+        },
+        "muted": {
+          "name": "Kameraton stumm starten"
+        }
+      }
+    },
+    "panel_playback": {
+      "options": {
+        "auto": "Automatisch",
+        "still": "Nur Einzelbilder",
+        "stream": "Nur Livestream"
+      }
+    },
+    "hum_result": {
+      "options": {
+        "keep": "Beibehalten",
+        "measured": "Eingemessen · HA"
+      }
+    },
+    "panel_tile": {
+      "fields": {
+        "entity": {
+          "name": "Entität",
+          "description": "Standard automatisch."
+        },
+        "name": {
+          "name": "Name",
+          "description": "Standard automatisch."
+        },
+        "icon": {
+          "name": "Symbol",
+          "description": "Standard automatisch."
+        },
+        "color": {
+          "name": "Akzentfarbe",
+          "description": "Standard automatisch. Farbe auswählen oder #RRGGBB eingeben."
+        },
+        "unit": {
+          "name": "Angezeigte Einheit",
+          "description": "Standard Sensoreinheit. Ändert nur die Beschriftung. Werte werden nicht umgerechnet."
+        },
+        "hours_to_show": {
+          "name": "Verlauf in Stunden",
+          "description": "Standard 24. Zwischen 1 und 24 Stunden wählen."
+        },
+        "alarm_modes": {
+          "name": "Alarmmodi",
+          "description": "Standardmäßig alle unterstützten Modi. Die Freigabe bleibt separat erforderlich."
+        },
+        "segments": {
+          "name": "Farbgrenzen",
+          "description": "Optional. Ab dem jeweiligen Wert gilt die gewählte Farbe. Beispiel 25 und #ffa600."
+        },
+        "graph_detail": {
+          "name": "Diagrammauflösung",
+          "description": "Standard ein Punkt pro Stunde. Die feinere Ansicht nutzt Kurzzeitstatistiken."
+        },
+        "graph_min": {
+          "name": "Untere Diagrammgrenze",
+          "description": "Standard automatisch. Kleinere Werte erscheinen am unteren Rand."
+        },
+        "graph_max": {
+          "name": "Obere Diagrammgrenze",
+          "description": "Standard automatisch. Größere Werte erscheinen am oberen Rand."
+        },
+        "hide_name": {
+          "name": "Name ausblenden",
+          "description": "Standard aus."
+        },
+        "hide_icon": {
+          "name": "Symbol ausblenden",
+          "description": "Standard aus."
+        },
+        "hide_state": {
+          "name": "Zustand ausblenden",
+          "description": "Standard aus."
+        },
+        "state_content": {
+          "name": "Zustandsinhalt",
+          "description": "Standard Zustand. Bis zu sechs Werte wählen."
+        },
+        "forecast_type": {
+          "name": "Vorhersagezeitraum",
+          "description": "Standard automatisch. Vorschau und Detailansicht verwenden den gewählten Zeitraum, wenn verfügbar."
+        },
+        "round_temperature": {
+          "name": "Temperatur runden",
+          "description": "Standard aus. Ganze Grad in Kachel und Vorschau."
+        },
+        "time_format": {
+          "name": "Zeitformat",
+          "description": "Standard automatisch."
+        },
+        "show_entity_picture": {
+          "name": "Kamera- oder Bildvorschau anzeigen",
+          "description": "Standard aus."
+        },
+        "tap_action": {
+          "name": "Tippen",
+          "description": "Standard beim Tippen Details. Symbole schalten, wenn unterstützt. Halten und Doppeltippen sind aus."
+        },
+        "hold_action": {
+          "name": "Halten",
+          "description": "Standard beim Tippen Details. Symbole schalten, wenn unterstützt. Halten und Doppeltippen sind aus."
+        },
+        "double_tap_action": {
+          "name": "Doppelt tippen",
+          "description": "Standard beim Tippen Details. Symbole schalten, wenn unterstützt. Halten und Doppeltippen sind aus."
+        },
+        "icon_tap_action": {
+          "name": "Symbol antippen",
+          "description": "Standard beim Tippen Details. Symbole schalten, wenn unterstützt. Halten und Doppeltippen sind aus."
+        },
+        "icon_hold_action": {
+          "name": "Symbol halten",
+          "description": "Standard beim Tippen Details. Symbole schalten, wenn unterstützt. Halten und Doppeltippen sind aus."
+        },
+        "icon_double_tap_action": {
+          "name": "Symbol doppelt antippen",
+          "description": "Standard beim Tippen Details. Symbole schalten, wenn unterstützt. Halten und Doppeltippen sind aus."
+        },
+        "features": {
+          "name": "Funktion",
+          "description": "Standard automatisch."
+        },
+        "features_position": {
+          "name": "Position der Funktion",
+          "description": "Standard unten. Nebeneinander benötigt ausreichend Platz."
+        },
+        "visibility": {
+          "name": "Sichtbarkeit",
+          "description": "Standard immer."
+        },
+        "visibility_attribute": {
+          "name": "Vergleichen mit",
+          "description": "Standard ist der Zustand. Attribute verwenden Rohwerte, etwa 0 bis 255 für die Helligkeit."
+        },
+        "states": {
+          "name": "Zustände",
+          "description": "Standard leer. Rohwerte wie on oder off eintragen."
+        },
+        "size": {
+          "name": "Kachelhöhe",
+          "description": "Standard ausfüllen. Kompakt entspricht einer Zeile, mittel zwei Zeilen. Bedienelemente benötigen Platz. Ein festes Seitenraster hat Vorrang."
+        },
+        "numeric_style": {
+          "name": "Zahleneingabe",
+          "description": "Standard Schieberegler."
+        },
+        "vertical": {
+          "name": "Vertikales Layout",
+          "description": "Standard aus."
+        },
+        "code": {
+          "name": "Code für abweichende Einstellungen",
+          "description": "Standard leer. Optionale Kachelfelder als YAML ohne entity. Diese haben Vorrang."
+        },
+        "width": {
+          "name": "Kachelbreite",
+          "description": "Standard volle Breite. 1–12 Spalten, begrenzt durch den verfügbaren Platz und die Mindestbreite. Ein festes Seitenraster hat Vorrang."
+        },
+        "presets": {
+          "name": "Favoritenwerte",
+          "description": "Standard leer. 1–3 Werte einzeln hinzufügen. Timer in Sekunden, Zähler als Ganzzahlen, Temperatur und Zahlen in der angezeigten Einheit (Dezimalpunkt), sonst Prozent (0–100)."
+        },
+        "min": {
+          "name": "Balkenminimum",
+          "description": "Standard 0."
+        },
+        "max": {
+          "name": "Balkenmaximum",
+          "description": "Standard 100."
+        },
+        "colors": {
+          "name": "Lieblingsfarben",
+          "description": "Standard leer. Für Lieblingsfarben bis zu drei Werte im Format #RRGGBB eingeben."
+        },
+        "secondary": {
+          "name": "Zweite Funktion",
+          "description": "Standard keine. Zwei unterschiedliche Funktionen ausdrücklich auswählen. Auf kleinen Kacheln wechselt der Pfeil die Zeile."
+        },
+        "above": {
+          "name": "Größer als",
+          "description": "Standard leer. Nur für Zahlenbereich. Untere Grenze ausgeschlossen."
+        },
+        "below": {
+          "name": "Kleiner als",
+          "description": "Standard leer. Nur für Zahlenbereich. Obere Grenze ausgeschlossen."
+        },
+        "first_choices": {
+          "name": "Auswahl für Zeile 1",
+          "description": "Standard nach Gerät. Bis zu 16 Einträge in der gewünschten Reihenfolge auswählen."
+        },
+        "first_display": {
+          "name": "Darstellung in Zeile 1",
+          "description": "Standard sind Tasten. Mehr als drei ausgewählte Einträge öffnen eine Liste."
+        },
+        "second_choices": {
+          "name": "Auswahl für Zeile 2",
+          "description": "Standard nach Gerät. Bis zu 16 Einträge in der gewünschten Reihenfolge auswählen."
+        },
+        "second_display": {
+          "name": "Darstellung in Zeile 2",
+          "description": "Standard sind Tasten. Mehr als drei ausgewählte Einträge öffnen eine Liste."
+        },
+        "needle": {
+          "name": "Zeiger",
+          "description": "Standard aus. Zeigt alle Farbbereiche und einen Zeiger."
+        }
+      }
+    },
+    "panel_gesture": {
+      "options": {
+        "default": "Standard",
+        "more-info": "Details",
+        "toggle": "Umschalten",
+        "none": "Keine Aktion",
+        "direct": "Taste drücken, Szene aktivieren oder Skript starten",
+        "assist": "Assist",
+        "turn_on": "Einschalten",
+        "turn_off": "Ausschalten",
+        "open_cover": "Öffnen",
+        "stop_cover": "Anhalten",
+        "close_cover": "Schließen",
+        "media_play": "Wiedergabe",
+        "media_pause": "Pause",
+        "media_stop": "Stopp",
+        "media_next_track": "Nächster Titel",
+        "media_previous_track": "Vorheriger Titel",
+        "increase_speed": "Schneller",
+        "decrease_speed": "Langsamer",
+        "volume_up": "Lauter",
+        "volume_down": "Leiser",
+        "increment": "Zähler erhöhen",
+        "decrement": "Zähler verringern",
+        "reset": "Zähler zurücksetzen",
+        "open_cover_tilt": "Lamellen öffnen",
+        "stop_cover_tilt": "Lamellen stoppen",
+        "close_cover_tilt": "Lamellen schließen",
+        "open_valve": "Ventil öffnen",
+        "stop_valve": "Ventil stoppen",
+        "close_valve": "Ventil schließen",
+        "return_to_base": "Zur Basis zurückkehren",
+        "locate": "Staubsauger suchen",
+        "clean_spot": "Punktreinigung",
+        "start_mowing": "Mähen starten",
+        "dock": "Mäher zurückschicken",
+        "cancel": "Timer abbrechen",
+        "scan": "Bild analysieren",
+        "start": "Starten oder fortsetzen",
+        "pause": "Gerät oder Timer pausieren",
+        "stop": "Gerät stoppen"
+      }
+    },
+    "panel_features": {
+      "options": {
+        "auto": "Automatisch",
+        "none": "Keine",
+        "toggle": "Schalter",
+        "light-brightness": "Helligkeit",
+        "fan-speed": "Lüftergeschwindigkeit",
+        "cover-position": "Beschattungsposition",
+        "cover-open-close": "Beschattung steuern",
+        "valve-position": "Ventilposition",
+        "valve-open-close": "Ventil steuern",
+        "target-temperature": "Solltemperatur",
+        "button": "Taste",
+        "trend-graph": "Verlauf",
+        "numeric-input": "Zahlenwert",
+        "select-neighbors": "Direktauswahl",
+        "select-options": "Auswahl öffnen",
+        "alarm-modes": "Alarmmodi öffnen",
+        "media-player-playback": "Medienwiedergabe",
+        "light-color-temp": "Farbtemperatur",
+        "cover-tilt-position": "Lamellenposition",
+        "media-player-volume-slider": "Lautstärkeregler",
+        "target-humidity": "Zielfeuchtigkeit",
+        "climate-hvac-modes": "Betriebsarten",
+        "climate-preset-modes": "Klimaprofile",
+        "climate-fan-modes": "Lüftermodi",
+        "climate-swing-modes": "Vertikales Schwenken",
+        "climate-swing-horizontal-modes": "Horizontales Schwenken",
+        "fan-direction": "Drehrichtung",
+        "fan-oscillate": "Oszillation",
+        "fan-preset-modes": "Ventilatorprofile",
+        "humidifier-modes": "Luftbefeuchter-Modi",
+        "light-effect": "Lichteffekte",
+        "media-player-source": "Medienquellen",
+        "media-player-sound-mode": "Klangmodi",
+        "vacuum-fan-speed": "Saugleistung",
+        "water-heater-operation-modes": "Warmwasser-Betriebsarten",
+        "cover-tilt": "Lamellensteuerung",
+        "media-player-volume-buttons": "Lautstärketasten",
+        "counter-actions": "Zählersteuerung",
+        "timer-actions": "Timersteuerung",
+        "vacuum-commands": "Staubsaugersteuerung",
+        "lawn-mower-commands": "Mährobotersteuerung",
+        "humidifier-toggle": "Luftbefeuchter schalten",
+        "cover-position-favorite": "Bevorzugte Rollladenpositionen",
+        "cover-tilt-favorite": "Bevorzugte Lamellenpositionen",
+        "valve-position-favorite": "Bevorzugte Ventilpositionen",
+        "light-brightness-presets": "Bevorzugte Helligkeiten",
+        "fan-speed-presets": "Bevorzugte Lüfterstufen",
+        "fan-speed-buttons": "Langsamer / schneller",
+        "media-player-volume-presets": "Bevorzugte Lautstärken",
+        "media-player-tracks": "Voriger / nächster Titel",
+        "media-player-seek": "15 s zurück / vor",
+        "humidity-presets": "Bevorzugte Luftfeuchte",
+        "temperature-presets": "Bevorzugte Temperaturen",
+        "number-presets": "Bevorzugte Zahlenwerte",
+        "counter-presets": "Zählerfavoriten",
+        "counter-range": "Zählerstand als Balken",
+        "timer-adjust": "Um 30 Sekunden ändern",
+        "timer-progress": "Fortschrittsbalken",
+        "number-steps": "Verringern und erhöhen",
+        "select-step": "Vorige und nächste Option",
+        "timer-presets": "Timer-Laufzeiten",
+        "lock-commands": "Schlosssteuerung anzeigen",
+        "lock-open-door": "Türsteuerung anzeigen",
+        "time-set": "Uhrzeit in Details ändern",
+        "text-set": "Text in Details ändern",
+        "calendar-add": "Neuer Termin in Details",
+        "todo-add": "Neue Aufgabe in Details",
+        "date-set": "Datum in Details ändern",
+        "light-color": "Farbrad öffnen",
+        "update-actions": "Versionsoptionen anzeigen",
+        "bar-gauge": "Wertebalken",
+        "light-color-favorites": "Lieblingsfarben",
+        "temperature-forecast": "Temperaturvorhersage",
+        "precipitation-forecast": "Niederschlagswahrscheinlichkeit",
+        "select-buttons": "Auswahltasten",
+        "remote-activities": "Fernbedienungsaktivitäten",
+        "media-player-mute": "Ton an oder aus",
+        "media-player-shuffle": "Zufallswiedergabe",
+        "media-player-repeat": "Wiederholung",
+        "water-heater-away": "Abwesenheitsmodus",
+        "automation-run": "Mit Bedingungen ausführen",
+        "device-power": "Ein- und Ausschalten",
+        "media-player-stop": "Wiedergabe stoppen",
+        "image-scan": "Bild analysieren",
+        "notify-message": "Nachricht verfassen",
+        "satellite-announce": "Durchsage verfassen",
+        "timer-duration": "Dauer einstellen",
+        "counter-value": "Zählerstand setzen",
+        "siren-controls": "Sirenensteuerung öffnen",
+        "gauge": "Messanzeige"
+      }
+    },
+    "panel_features_position": {
+      "options": {
+        "bottom": "Unten",
+        "inline": "Nebeneinander"
+      }
+    },
+    "panel_alarm_modes": {
+      "options": {
+        "armed_home": "Zuhause",
+        "armed_away": "Abwesend",
+        "armed_night": "Nacht",
+        "armed_custom_bypass": "Benutzerdefiniert",
+        "armed_vacation": "Urlaub",
+        "disarmed": "Deaktivieren"
+      }
+    },
+    "panel_segment": {
+      "fields": {
+        "from": {
+          "name": "Ab Wert"
+        },
+        "color": {
+          "name": "Farbe"
+        },
+        "label": {
+          "name": "Beschriftung der Messanzeige"
+        }
+      }
+    },
+    "panel_graph_detail": {
+      "options": {
+        "hourly": "Stündlich",
+        "fine": "Alle 10 Minuten"
+      }
+    },
+    "panel_forecast_type": {
+      "options": {
+        "auto": "Automatisch",
+        "daily": "Täglich",
+        "hourly": "Stündlich",
+        "twice_daily": "Tag und Nacht"
+      }
+    },
+    "panel_time_format": {
+      "options": {
+        "relative": "Relativ",
+        "date": "Datum",
+        "time": "Uhrzeit",
+        "datetime": "Datum und Uhrzeit"
+      }
+    },
+    "panel_size": {
+      "options": {
+        "fill": "Ausfüllen",
+        "compact": "Kompakt",
+        "medium": "Mittel"
+      }
+    },
+    "panel_numeric_style": {
+      "options": {
+        "slider": "Schieberegler",
+        "buttons": "Tasten"
+      }
+    },
+    "panel_visibility": {
+      "options": {
+        "always": "Immer",
+        "available": "Verfügbar",
+        "unavailable": "Nicht verfügbar",
+        "state": "Zustand entspricht",
+        "state_not": "Zustand entspricht nicht",
+        "numeric_state": "Zahlenbereich"
+      }
+    },
+    "panel_color": {
+      "options": {
+        "primary": "Primärfarbe",
+        "red": "Rot",
+        "pink": "Rosa",
+        "purple": "Lila",
+        "deep-purple": "Dunkelviolett",
+        "indigo": "Indigo",
+        "blue": "Blau",
+        "light-blue": "Hellblau",
+        "cyan": "Cyan",
+        "teal": "Türkis",
+        "green": "Grün",
+        "light-green": "Hellgrün",
+        "lime": "Limette",
+        "yellow": "Gelb",
+        "amber": "Bernstein",
+        "orange": "Orange",
+        "deep-orange": "Dunkelorange",
+        "brown": "Braun",
+        "grey": "Grau",
+        "blue-grey": "Blaugrau",
+        "black": "Schwarz",
+        "white": "Weiß"
+      }
+    },
+    "panel_state_content": {
+      "options": {
+        "state": "Zustand",
+        "last_changed": "Zuletzt geändert",
+        "last_updated": "Zuletzt aktualisiert",
+        "temperature": "Temperatur",
+        "current_temperature": "Aktuelle Temperatur",
+        "target_temp_high": "Oberer Sollwert",
+        "target_temp_low": "Unterer Sollwert",
+        "humidity": "Luftfeuchte",
+        "current_humidity": "Aktuelle Luftfeuchte",
+        "brightness": "Helligkeit",
+        "percentage": "Prozent",
+        "current_position": "Position",
+        "current_tilt_position": "Lamellenposition",
+        "battery_level": "Batteriestand",
+        "unit_of_measurement": "Einheit",
+        "media_album_name": "Album",
+        "media_track": "Titelnummer",
+        "media_duration": "Titeldauer",
+        "media_position": "Gemeldete Position",
+        "minimum": "Minimum",
+        "maximum": "Maximum",
+        "step": "Schrittweite",
+        "initial": "Startwert",
+        "finishes_at": "Endzeit",
+        "next_event": "Nächster Wechsel",
+        "media_title": "Titel",
+        "media_artist": "Interpret",
+        "volume_level": "Lautstärke",
+        "hvac_action": "Klimaaktivität",
+        "fan_mode": "Lüftermodus",
+        "preset_mode": "Voreinstellung",
+        "operation_mode": "Betriebsart",
+        "apparent_temperature": "Gefühlte Temperatur",
+        "dew_point": "Taupunkt",
+        "visibility": "Sichtweite",
+        "wind_gust_speed": "Windböen",
+        "wind_bearing": "Windrichtung",
+        "cloud_coverage": "Bewölkungsgrad",
+        "uv_index": "UV-Index",
+        "forecast_summary": "Höchst- und Tiefstwert, Niederschlag oder Luftfeuchte",
+        "extrema": "Höchst- und Tiefstwert",
+        "precipitation": "Niederschlagsmenge",
+        "wind_speed": "Windgeschwindigkeit",
+        "pressure": "Luftdruck",
+        "friendly_name": "Anzeigename",
+        "device_class": "Geräteklasse",
+        "event_type": "Ereignistyp",
+        "remaining": "Restzeit",
+        "duration": "Dauer",
+        "last_triggered": "Zuletzt ausgelöst",
+        "supported_features": "Funktionsumfang",
+        "current_activity": "Aktivität",
+        "away_mode": "Abwesenheitsmodus",
+        "fan_speed": "Saugstufe",
+        "source": "Medienquelle",
+        "sound_mode": "Klangmodus",
+        "is_volume_muted": "Stummschaltung",
+        "shuffle": "Zufallswiedergabe",
+        "repeat": "Wiederholung",
+        "color_temp_kelvin": "Farbtemperatur",
+        "effect": "Lichteffekt",
+        "oscillating": "Oszillation",
+        "direction": "Drehrichtung",
+        "mode": "Luftfeuchtemodus",
+        "swing_mode": "Vertikales Schwenken",
+        "swing_horizontal_mode": "Horizontales Schwenken",
+        "installed_version": "Installierte Version",
+        "latest_version": "Verfügbare Version"
+      }
+    },
+    "tile_script": {
+      "fields": {
+        "tile": {
+          "name": "Kachel",
+          "description": "Standard leer."
+        },
+        "label": {
+          "name": "Beschriftung (max. 24 Zeichen)",
+          "description": "Standard leer."
+        },
+        "script": {
+          "name": "Skript",
+          "description": "Standard leer."
+        }
+      }
+    },
+    "panel_board": {
+      "options": {
+        "tiles": "Kacheln",
+        "map": "Karte",
+        "gauge": "Messanzeige",
+        "history-graph": "Verlauf",
+        "statistics-graph": "Statistikdiagramm",
+        "distribution": "Verteilung",
+        "area": "Raum",
+        "entities": "Entitäten",
+        "glance": "Übersicht",
+        "clock": "Uhr",
+        "date": "Datum",
+        "picture-elements": "Bildelemente",
+        "energy": "Energiebilanz",
+        "alert": "Aktive Warnungen",
+        "markdown": "Markdown",
+        "activity": "Aktivität",
+        "conditional": "Bedingung",
+        "grid": "Raster",
+        "horizontal-stack": "Horizontaler Stapel",
+        "entity-filter": "Entitätsfilter",
+        "picture-glance": "Bildübersicht",
+        "statistic": "Statistik",
+        "vertical-stack": "Vertikaler Stapel"
+      }
+    },
+    "panel_position": {
+      "fields": {
+        "entity": {
+          "name": "Entität",
+          "description": "Standard leer."
+        },
+        "x": {
+          "name": "Von links (%)",
+          "description": "Standard leer."
+        },
+        "y": {
+          "name": "Von oben (%)",
+          "description": "Standard leer."
+        }
+      }
+    },
+    "panel_secondary": {
+      "options": {
+        "none": "Keine",
+        "toggle": "Schalter",
+        "light-brightness": "Helligkeit",
+        "fan-speed": "Lüftergeschwindigkeit",
+        "cover-position": "Beschattungsposition",
+        "cover-open-close": "Beschattung steuern",
+        "valve-position": "Ventilposition",
+        "valve-open-close": "Ventil steuern",
+        "target-temperature": "Solltemperatur",
+        "button": "Taste",
+        "trend-graph": "Verlauf",
+        "numeric-input": "Zahlenwert",
+        "select-neighbors": "Direktauswahl",
+        "select-options": "Auswahl öffnen",
+        "alarm-modes": "Alarmmodi öffnen",
+        "media-player-playback": "Medienwiedergabe",
+        "light-color-temp": "Farbtemperatur",
+        "cover-tilt-position": "Lamellenposition",
+        "media-player-volume-slider": "Lautstärkeregler",
+        "target-humidity": "Zielfeuchtigkeit",
+        "climate-hvac-modes": "Betriebsarten",
+        "climate-preset-modes": "Klimaprofile",
+        "climate-fan-modes": "Lüftermodi",
+        "climate-swing-modes": "Vertikales Schwenken",
+        "climate-swing-horizontal-modes": "Horizontales Schwenken",
+        "fan-direction": "Drehrichtung",
+        "fan-oscillate": "Oszillation",
+        "fan-preset-modes": "Ventilatorprofile",
+        "humidifier-modes": "Luftbefeuchter-Modi",
+        "light-effect": "Lichteffekte",
+        "media-player-source": "Medienquellen",
+        "media-player-sound-mode": "Klangmodi",
+        "vacuum-fan-speed": "Saugleistung",
+        "water-heater-operation-modes": "Warmwasser-Betriebsarten",
+        "cover-tilt": "Lamellensteuerung",
+        "media-player-volume-buttons": "Lautstärketasten",
+        "counter-actions": "Zählersteuerung",
+        "timer-actions": "Timersteuerung",
+        "vacuum-commands": "Staubsaugersteuerung",
+        "lawn-mower-commands": "Mährobotersteuerung",
+        "humidifier-toggle": "Luftbefeuchter schalten",
+        "cover-position-favorite": "Bevorzugte Rollladenpositionen",
+        "cover-tilt-favorite": "Bevorzugte Lamellenpositionen",
+        "valve-position-favorite": "Bevorzugte Ventilpositionen",
+        "light-brightness-presets": "Bevorzugte Helligkeiten",
+        "fan-speed-presets": "Bevorzugte Lüfterstufen",
+        "fan-speed-buttons": "Langsamer / schneller",
+        "media-player-volume-presets": "Bevorzugte Lautstärken",
+        "media-player-tracks": "Voriger / nächster Titel",
+        "media-player-seek": "15 s zurück / vor",
+        "humidity-presets": "Bevorzugte Luftfeuchte",
+        "temperature-presets": "Bevorzugte Temperaturen",
+        "number-presets": "Bevorzugte Zahlenwerte",
+        "counter-presets": "Zählerfavoriten",
+        "counter-range": "Zählerstand als Balken",
+        "timer-adjust": "Um 30 Sekunden ändern",
+        "timer-progress": "Fortschrittsbalken",
+        "number-steps": "Verringern und erhöhen",
+        "select-step": "Vorige und nächste Option",
+        "timer-presets": "Timer-Laufzeiten",
+        "lock-commands": "Schlosssteuerung anzeigen",
+        "lock-open-door": "Türsteuerung anzeigen",
+        "time-set": "Uhrzeit in Details ändern",
+        "text-set": "Text in Details ändern",
+        "calendar-add": "Neuer Termin in Details",
+        "todo-add": "Neue Aufgabe in Details",
+        "date-set": "Datum in Details ändern",
+        "light-color": "Farbrad öffnen",
+        "update-actions": "Versionsoptionen anzeigen",
+        "bar-gauge": "Wertebalken",
+        "light-color-favorites": "Lieblingsfarben",
+        "temperature-forecast": "Temperaturvorhersage",
+        "precipitation-forecast": "Niederschlagswahrscheinlichkeit",
+        "select-buttons": "Auswahltasten",
+        "remote-activities": "Fernbedienungsaktivitäten",
+        "media-player-mute": "Ton an oder aus",
+        "media-player-shuffle": "Zufallswiedergabe",
+        "media-player-repeat": "Wiederholung",
+        "water-heater-away": "Abwesenheitsmodus",
+        "automation-run": "Mit Bedingungen ausführen",
+        "device-power": "Ein- und Ausschalten",
+        "media-player-stop": "Wiedergabe stoppen",
+        "image-scan": "Bild analysieren",
+        "notify-message": "Nachricht verfassen",
+        "satellite-announce": "Durchsage verfassen",
+        "timer-duration": "Dauer einstellen",
+        "counter-value": "Zählerstand setzen",
+        "siren-controls": "Sirenensteuerung öffnen",
+        "gauge": "Messanzeige"
+      }
+    },
+    "panel_child": {
+      "options": {
+        "entity": "Entität",
+        "gauge": "Messinstrument",
+        "history-graph": "Verlauf",
+        "heading": "Überschrift",
+        "button": "Taste"
+      }
+    },
+    "panel_aggregate": {
+      "options": {
+        "mean": "Mittelwert",
+        "min": "Minimum",
+        "max": "Maximum",
+        "change": "Änderung",
+        "auto": "Automatisch",
+        "sum": "Summe"
+      }
+    },
+    "panel_children": {
+      "fields": {
+        "entity": {
+          "name": "Entität",
+          "description": "Standard leer."
+        },
+        "kind": {
+          "name": "Karte",
+          "description": "Standard leer."
+        }
+      }
+    },
+    "panel_face": {
+      "options": {
+        "plain": "Ohne Ziffern",
+        "numbers": "Zahlen",
+        "roman": "Römische Ziffern"
+      }
+    },
+    "panel_ticks": {
+      "options": {
+        "minute": "Jede Minute",
+        "hour": "Jede Stunde",
+        "quarter": "Jede Viertelstunde",
+        "none": "Keine"
+      }
+    },
+    "panel_operator": {
+      "options": {
+        "state": "Entspricht",
+        "state_not": "Außer",
+        "at_least": "Mindestens",
+        "at_most": "Höchstens",
+        "above": "Über",
+        "below": "Unter"
+      }
+    },
+    "panel_rules": {
+      "fields": {
+        "entity": {
+          "name": "Entität",
+          "description": "Standard leer."
+        },
+        "attribute": {
+          "name": "Vergleichen mit",
+          "description": "Standard ist der Zustand. Attribute verwenden Rohwerte, etwa 0 bis 255 für die Helligkeit."
+        },
+        "operator": {
+          "name": "Vergleich",
+          "description": "Standard leer."
+        },
+        "value": {
+          "name": "Wert",
+          "description": "Standard leer."
+        }
+      }
+    },
+    "panel_choice_style": {
+      "options": {
+        "icons": "Tasten",
+        "dropdown": "Liste"
+      }
+    },
+    "panel_command": {
+      "options": {
+        "start": "Start",
+        "pause": "Pause",
+        "cancel": "Abbrechen",
+        "finish": "Beenden",
+        "increment": "Erhöhen",
+        "decrement": "Verringern",
+        "reset": "Zurücksetzen",
+        "start_pause": "Start / Pause",
+        "stop": "Stopp",
+        "clean_spot": "Punktreinigung",
+        "locate": "Suchen",
+        "return_home": "Zur Basis",
+        "dock": "Andocken",
+        "turn_on": "Einschalten",
+        "turn_off": "Ausschalten",
+        "media_play": "Abspielen",
+        "media_pause": "Pause",
+        "media_play_pause": "Wiedergabe / Pause",
+        "media_stop": "Stopp",
+        "media_previous_track": "Vorheriger Titel",
+        "media_next_track": "Nächster Titel",
+        "volume_down": "Leiser",
+        "volume_up": "Lauter",
+        "volume_mute": "Stummschalten",
+        "shuffle": "Zufallswiedergabe",
+        "repeat": "Wiederholen"
+      }
+    }
+  },
+  "services": {
+    "camera_picture": {
+      "name": "Kamerabild einstellen",
+      "description": "Liest die Bildwerte oder ändert einen Regler für das laufende Livebild.",
+      "fields": {
+        "picture_session": {
+          "name": "Bildsitzung"
+        },
+        "control": {
+          "name": "Regler"
+        },
+        "value": {
+          "name": "Wert",
+          "description": "Helligkeit, Kontrast und Sättigung 0–100 in Zehnerschritten, Schärfe −1 bis 3, Farbton −128 bis 127."
+        },
+        "reset": {
+          "name": "Treibervorgaben wiederherstellen",
+          "description": "Ohne Regler und Wert ausführen. Beim gemeinsamen Profil löscht es die gespeicherten Bildwerte dieser Station in HA; ein Tag- oder Nachtprofil behält die Treibervorgaben als seine Werte."
+        }
+      }
+    },
+    "answer_call": {
+      "name": "Anruf annehmen",
+      "description": "Nimmt einen Anruf an der Station über den lokalen Device-Agent an. Ohne Ruf-ID wird der aktuelle Anruf angenommen. Für die Medienwiedergabe braucht es weiterhin einen Browser, eine Aufnahme oder einen anderen Medienempfänger.",
+      "fields": {
+        "call_id": {
+          "name": "Ruf-ID",
+          "description": "Der Anruf, der angenommen werden soll, über die Anruf-ID aus dem Klingelereignis oder dem Anrufsensor. Schlägt fehl, wenn dieser Anruf nicht mehr der aktuelle ist."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "Anruf auflegen",
+      "description": "Legt einen Anruf an der Station über den lokalen Device-Agent auf. Ohne Ruf-ID wird der aktuelle Anruf aufgelegt.",
+      "fields": {
+        "call_id": {
+          "name": "Ruf-ID",
+          "description": "Der Anruf, der aufgelegt werden soll, über die Anruf-ID aus dem Klingelereignis oder dem Anrufsensor. Schlägt fehl, wenn dieser Anruf nicht mehr der aktuelle ist."
+        }
+      }
+    },
+    "reply_to_call": {
+      "name": "Auf Anruf antworten",
+      "description": "Nimmt einen klingelnden Anruf an, sagt mit Sprachausgabe einen Satz an der Außenstelle und legt auf. Der Satz wird erzeugt, bevor der Anruf angenommen wird: Gelingt das nicht, klingelt der Anruf weiter. Ein angenommener Anruf wird danach beendet, auch wenn der Satz nicht abgespielt werden konnte. Gibt zurück, ob der Satz abgespielt wurde und wie viele Sekunden er dauerte.",
+      "fields": {
+        "call_id": {
+          "name": "Ruf-ID",
+          "description": "Der Anruf, auf den geantwortet wird, über die Anruf-ID aus dem Klingelereignis oder dem Anrufsensor. Schlägt fehl, wenn dieser Anruf nicht mehr der aktuelle ist. Ohne Angabe wird der aktuelle Anruf genommen."
+        },
+        "message": {
+          "name": "Nachricht",
+          "description": "Der Satz für den Besucher, höchstens 200 Zeichen."
+        },
+        "tts_engine": {
+          "name": "Sprachausgabe",
+          "description": "Ohne Auswahl gilt der unter „Sprache und KI → Schnellantworten und Ansagen“ eingestellte Dienst oder der Standarddienst von Home Assistant."
+        },
+        "language": {
+          "name": "Sprache",
+          "description": "Die Sprache des Satzes. Ohne Angabe: die unter „Sprache und KI → Schnellantworten und Ansagen“ gewählte Sprache, sonst die des Dienstes."
+        }
+      }
+    },
+    "capture_doorbell_call": {
+      "name": "Türvideo aufnehmen",
+      "description": "Nimmt ein kurzes Video in Home Assistant auf: von einem eingehenden Klingelruf oder ohne Klingeln bei freiem Medienkanal. Ist unter „Sprache und KI → Nachrichten in Text umwandeln“ ein Dienst für Spracherkennung gewählt, enthält die Antwort einer Klingelaufnahme mit Ton auch das Gesagte (transcript).",
+      "fields": {
+        "capture_mode": {
+          "name": "Aufnahmemodus",
+          "description": "Klingelruf nimmt einen eingehenden Ruf auf. Liveaufnahme startet ohne Klingeln, wenn keine andere Mediensitzung aktiv ist."
+        },
+        "call_id": {
+          "name": "Ruf-ID",
+          "description": "Optionale Ruf-ID des Klingelrufs aus dem auslösenden Ereignis. Die Aufnahme wird abgelehnt, wenn der Ruf nicht mehr der aktuelle ist."
+        },
+        "output_path": {
+          "name": "Ausgabepfad",
+          "description": "Absoluter MP4-Pfad unter /media/c3x2/. Ohne Angabe eine eindeutige Datei mit Zeitstempel unter /media/c3x2/. Gleichzeitiges Schreiben auf denselben angegebenen Pfad wird abgelehnt."
+        },
+        "duration_seconds": {
+          "name": "Dauer",
+          "description": "Aufnahmedauer in Sekunden."
+        },
+        "include_audio": {
+          "name": "Mit Audio",
+          "description": "Nimmt die Tonspur der Station mit auf, wenn sie verfügbar ist."
+        },
+        "wav_output_dir": {
+          "name": "Verzeichnis der Aufnahmedateien",
+          "description": "Basisverzeichnis unter /media/c3x2/. Jede Aufnahme hat eigene WAV-Dateien, Einzelbilder und Metadaten unter captures/ in einem Ordner mit ihrer Aufnahme-ID. Ohne Angabe /media/c3x2/. Die Antwort der Aktion enthält die genauen Dateipfade."
+        },
+        "announcement_path": {
+          "name": "Ansagepfad",
+          "description": "Optionale Audiodatei auf Home Assistant unter /media/c3x2/, die während der Aufnahme über das Gegensprechen der Station abgespielt wird. Nur im Modus Klingelruf verfügbar."
+        }
+      }
+    },
+    "evaluate_ring_analysis": {
+      "name": "Klingel-Analyse auswerten",
+      "description": "Vergleicht, was ein Besucher in einer Klingelaufnahme gesagt hat, mit einem genauen Satz und öffnet auf Wunsch die Tür, aber nur bei Übereinstimmung. Der Text stammt aus der eingebauten Transkription der Aufnahme (Dienst für Spracherkennung unter „Sprache und KI → Nachrichten in Text umwandeln“); diese Aktion sendet selbst keinen Ton.",
+      "fields": {
+        "expected_phrase": {
+          "name": "Erwarteter Satz",
+          "description": "Genauer Satz, dem die Transkription der Aufnahme entsprechen muss. Groß- und Kleinschreibung, Satzzeichen und zusätzliche Leerzeichen spielen keine Rolle; mehr oder weniger Wörter passen nie."
+        },
+        "capture_path": {
+          "name": "Pfad der Aufnahme-Metadaten",
+          "description": "Optionale JSON-Datei mit Aufnahme-Metadaten unter /media/c3x2/, wie sie die Aktion für die Videoaufnahme zurückgibt. Ohne Angabe /media/c3x2/latest.capture.json, die neueste Aufnahme."
+        },
+        "decision_path": {
+          "name": "Entscheidungspfad",
+          "description": "JSON-Pfad der Entscheidung unter /media/c3x2/. Ohne Angabe /media/c3x2/analysis/decision.json."
+        },
+        "unlock_on_match": {
+          "name": "Bei Übereinstimmung öffnen",
+          "description": "Öffnet die Tür nur, wenn der Satz übereinstimmt, und nur die Tür der Außenstelle, die in der Aufnahme geklingelt hat; ein Ziel an einer anderen Außenstelle wird abgelehnt. Standard ist aus."
+        }
+      }
+    },
+    "receive_visitor": {
+      "name": "Besucher per Sprache empfangen",
+      "description": "Nimmt genau diesen Außenruf an, stellt eine Frage, hört einmal zu und spielt eine von zwei festen Antworten ab. Nur für Administratoren. Verwendet Wyoming und führt keine Sprachbefehle aus.",
+      "fields": {
+        "call_id": {
+          "name": "Ruf-ID",
+          "description": "Aktuelle Anruf-ID des Klingelereignisses."
+        },
+        "pipeline_id": {
+          "name": "Assist-Pipeline",
+          "description": "Mit Wyoming für Spracherkennung und Sprachausgabe im eigenen Netz."
+        },
+        "greeting": {
+          "name": "Begrüßung",
+          "description": "Frage an den Besucher."
+        },
+        "phrase": {
+          "name": "Suchbegriff",
+          "description": "Ein Wort oder eine zusammenhängende Wortgruppe."
+        },
+        "reply": {
+          "name": "Antwort",
+          "description": "Ansage bei erkanntem Suchbegriff."
+        },
+        "fallback": {
+          "name": "Andere Antwort",
+          "description": "Ansage bei anderer Antwort oder Stille."
+        },
+        "listen_seconds": {
+          "name": "Zuhörzeit",
+          "description": "Maximale Dauer in Sekunden."
+        }
+      }
+    },
+    "panel_message": {
+      "name": "Nachricht am Display zeigen",
+      "description": "Zeigt eine Nachricht 12 Sekunden lang in Smart Home. Erfordert konfigurierte Seiten.",
+      "fields": {
+        "message": {
+          "name": "Nachricht",
+          "description": "Bis zu 48 Zeichen, für alle am Display sichtbar."
+        },
+        "wake": {
+          "name": "Smart Home bei Bedarf öffnen",
+          "description": "Standard Aus. Nur bei freier Station."
+        }
+      }
+    },
+    "arm_next_ring": {
+      "name": "Beim nächsten Klingeln einmal öffnen",
+      "description": "Türtaste der Außenstelle wählen. Wer dort im Zeitfenster klingelt, kann die Tür öffnen. Nur unter Aufsicht verwenden.",
+      "fields": {
+        "minutes": {
+          "name": "Minuten",
+          "description": "Standard 5. Zum Abbrechen auf 0 setzen."
+        }
+      }
+    },
+    "unlock_call": {
+      "name": "Tür während des Rufs öffnen",
+      "description": "Die Türtaste des aktuellen Anrufers als Ziel wählen.",
+      "fields": {
+        "call_id": {
+          "name": "Aktuelle Ruf-ID"
+        }
+      }
+    },
+    "start_live_view": {
+      "name": "Livebild starten",
+      "description": "Zeitlich begrenzte Sitzung ohne Browsermikrofon starten.",
+      "fields": {
+        "duration_seconds": {
+          "name": "Dauer in Sekunden"
+        }
+      }
+    },
+    "stop_live_view": {
+      "name": "Livebild beenden",
+      "description": "Nur die per Aktion gestartete Sitzung für dasselbe Ziel freigeben."
+    },
+    "start_home_call": {
+      "name": "Home Call starten",
+      "description": "Zeitlich begrenzte Sitzung ohne Browsermikrofon starten.",
+      "fields": {
+        "duration_seconds": {
+          "name": "Dauer in Sekunden"
+        }
+      }
+    },
+    "stop_home_call": {
+      "name": "Home Call beenden",
+      "description": "Nur die per Aktion gestartete Sitzung für dasselbe Ziel freigeben."
+    }
+  },
+  "exceptions": {
+    "hum_inconclusive": {
+      "message": "Keine stabile Brummfrequenz oder zu geringe Verbesserung. Bitte bei ruhiger Umgebung erneut versuchen."
+    },
+    "hum_interrupted": {
+      "message": "Einmessung unterbrochen. Verbindung und Sitzungsstatus prüfen."
+    },
+    "speaker_source": {
+      "message": "Wähle einen Gong oder verwende tts.speak für eine Ansage."
+    },
+    "speaker_failed": {
+      "message": "Wiedergabe fehlgeschlagen. Prüfe Audioquelle und Verbindung zur Station."
+    },
+    "volume_not_whole": {
+      "message": "Die Lautstärke muss ein ganzer Prozentwert sein."
+    },
+    "invalid_panel_level": {
+      "message": "Die Panelhelligkeit muss 1–100 Prozent betragen."
+    },
+    "panel_display_pending": {
+      "message": "Der Standby-Schutz ist noch nicht bereit. Prüfe smart_home_display in der Diagnose."
+    },
+    "panel_unavailable": {
+      "message": "Das Panel ist nicht verfügbar."
+    },
+    "panel_unconfirmed": {
+      "message": "Die Panelhelligkeit wurde nicht bestätigt."
+    },
+    "panel_busy": {
+      "message": "Die Panelsteuerung ist belegt oder nicht verfügbar."
+    },
+    "panel_not_idle": {
+      "message": "Smart Home braucht eine verbundene Station im Leerlauf."
+    },
+    "panel_starting": {
+      "message": "Smart Home startet bereits oder ist schon offen."
+    },
+    "panel_open_failed": {
+      "message": "Smart Home konnte auf dieser Station nicht öffnen."
+    },
+    "panel_open_timeout": {
+      "message": "Smart Home hat sich auf dieser Station nicht rechtzeitig geöffnet."
+    },
+    "invalid_ringer_setting": {
+      "message": "Ungültige Ruftoneinstellung."
+    },
+    "ringer_unavailable": {
+      "message": "Diese Ruftoneinstellung ist auf dieser Station nicht verfügbar."
+    },
+    "ringer_rejected": {
+      "message": "Die Station hat die Ruftoneinstellung abgelehnt."
+    },
+    "ringer_unconfirmed": {
+      "message": "Die Ruftonänderung wurde nicht bestätigt."
+    },
+    "ringer_busy": {
+      "message": "Die Stationseinstellung wird gerade geändert oder ist nicht verfügbar."
+    },
+    "station_unverified": {
+      "message": "Die Station konnte nicht überprüft werden."
+    },
+    "control_target_changed": {
+      "message": "Die Station oder das konfigurierte Steuerziel hat sich geändert."
+    },
+    "bridge_unavailable": {
+      "message": "Die lokale Brücke der Station ist nicht verfügbar."
+    },
+    "command_outcome_unknown": {
+      "message": "Ergebnis des Befehls unbekannt. Prüfe die Anlage, bevor du erneut drückst."
+    },
+    "command_rejected": {
+      "message": "Die Station hat den Steuerbefehl abgelehnt."
+    },
+    "control_busy": {
+      "message": "Die Steuerung ist belegt oder nicht verfügbar."
+    },
+    "no_call": {
+      "message": "Es klingelt kein Außenruf."
+    },
+    "entrance_not_shown": {
+      "message": "Der Eingang kann nicht angezeigt werden."
+    },
+    "no_entrance_video": {
+      "message": "Kein Video vom Eingang verfügbar."
+    },
+    "maintenance_unavailable": {
+      "message": "Der Wartungszugang des Agents ist nicht verfügbar."
+    },
+    "recipient_unchanged": {
+      "message": "Die Station hat nicht geändert, wer Außenrufe annimmt ({reason})."
+    },
+    "entry_not_loaded": {
+      "message": "Wähle eine geladene BTicino-C3X2-Station."
+    },
+    "wifi_power_save_failed": {
+      "message": "Die Station hat die Änderung der Einstellung für WLAN-Energiesparen nicht bestätigt. Prüfe die Verbindung und versuche es erneut."
+    },
+    "wifi_power_save_pending": {
+      "message": "Die Station hat die Einstellung für WLAN-Energiesparen gespeichert, konnte sie aber noch nicht anwenden, weil ihr WLAN-Prozess nicht gestartet ist. Sie wendet sie an, sobald der Prozess läuft."
+    },
+    "reboot_failed": {
+      "message": "Die Station hat den Neustart nicht angenommen ({reason})."
+    },
+    "dnd_unconfirmed": {
+      "message": "Die Station hat die Änderung von Nicht stören nicht bestätigt."
+    },
+    "dnd_duration_temporary": {
+      "message": "Die Stumm-Dauer gilt nur für vorübergehend stumm; zuerst „Vorübergehend stumm“ wählen."
+    },
+    "dnd_scheduled": {
+      "message": "Nicht stören folgt einem an der Station eingestellten Zeitplan; zuerst einen Modus wählen."
+    },
+    "invalid_dnd_setting": {
+      "message": "Nicht stören kennt die Modi Klingelton an, Vorübergehend stumm und Immer stumm und 1 bis 12 Stunden."
+    },
+    "answering_unconfirmed": {
+      "message": "Der Anrufbeantworter hat die Änderung nicht bestätigt."
+    },
+    "call_not_current": {
+      "message": "Dieser Anruf ist vorbei oder nicht der aktuelle Anruf. An die Station wurde nichts gesendet."
+    },
+    "reply_call_not_ringing": {
+      "message": "Es klingelt kein Türruf, also gibt es niemanden, dem geantwortet werden kann. An die Station wurde nichts gesendet."
+    },
+    "call_reply_busy": {
+      "message": "Der Anruf ist belegt: Eine Antwort oder eine Klingelaufnahme läuft, oder jemand spricht mit dem Besucher. An die Station wurde nichts gesendet."
+    },
+    "reply_language_unsupported": {
+      "message": "Die Sprachausgabe kann die Sprache {language} nicht sprechen. Wähle eine andere Sprache in der Aktion oder in den Einstellungen zur Sprachausgabe. Der Anruf wurde nicht angenommen."
+    },
+    "capture_announcement_requires_ring": {
+      "message": "Ansagen sind nur im Aufnahmemodus Klingelruf verfügbar. Lösche den Ansagepfad für eine Liveaufnahme ohne Klingeln."
+    },
+    "ring_capture_other_unit": {
+      "message": "Diese Aufnahme ist ein Klingeln an einer anderen Außenstelle, daher kann sie die Tür dieser Außenstelle nicht öffnen. An die Station wurde nichts gesendet."
+    },
+    "entrance_calls_off": {
+      "message": "Wähle Home Assistant als Rufziel."
+    },
+    "live_view_off": {
+      "message": "Das Livebild ist unter „Video → Livebild“ ausgeschaltet, daher kann nichts aufgenommen werden."
+    },
+    "station_in_call": {
+      "message": "Der Ruf wurde bereits an der Station oder in ihrer App angenommen."
+    },
+    "call_action_failed": {
+      "message": "Die Station hat die Anrufaktion nicht ausgeführt. Prüfe die Station, bevor du es erneut versuchst."
+    },
+    "ring_capture_failed": {
+      "message": "Die Aufnahme hat nicht funktioniert: Es kam kein Bild an, oder die Datei konnte nicht geschrieben werden."
+    },
+    "ring_capture_busy": {
+      "message": "Das Klingeln kann gerade nicht aufgenommen werden: Eine andere Aufnahme oder eine Antwort läuft. Versuche es gleich noch einmal."
+    },
+    "ring_capture_call_in_use": {
+      "message": "Das Klingeln wurde nicht aufgenommen: Eine Karte verbindet sich gerade mit dem Ruf. Versuche es gleich noch einmal."
+    },
+    "ring_capture_call_answered": {
+      "message": "Das Klingeln wurde nicht aufgenommen: Der Anruf ist bereits angenommen, und jemand ist im Gespräch."
+    },
+    "on_demand_capture_busy": {
+      "message": "Eine Aufnahme ohne Klingeln braucht eine freie Haustür. Schließe das Livebild oder den Anruf oder warte nach einem Anruf 10 Sekunden und versuche es dann erneut."
+    },
+    "entry_id_required": {
+      "message": "Wähle eine BTicino-C3X2-Station oder Außenstelle als Ziel."
+    },
+    "target_ambiguous": {
+      "message": "Wähle nur ein Ziel: eine Station von BTicino C3X2 oder eine ihrer Außenstellen (Gerät oder Entität)."
+    },
+    "target_unsupported": {
+      "message": "Wähle als Ziel eine Station oder Außenstelle von BTicino C3X2 (Gerät oder Entität); Bereiche, Etagen, Labels und „all“ werden nicht unterstützt."
+    },
+    "unknown_entry": {
+      "message": "Das Ziel ist keine Station oder Außenstelle von BTicino C3X2 oder existiert nicht mehr."
+    },
+    "ring_capture_unit_unknown": {
+      "message": "Die Station hat für diese Aufnahme keine Außenstelle benannt, oder sie ist kein Klingeln, daher kann sie keine Tür öffnen. An die Station wurde nichts gesendet."
+    },
+    "ring_capture_no_door": {
+      "message": "Die Außenstelle dieser Aufnahme hat in der Station kein Türschloss. An die Station wurde nichts gesendet."
+    },
+    "reply_speech_unavailable": {
+      "message": "Die Sprachausgabe konnte die Antwort nicht erzeugen. Wähle unter „Sprache und KI → Schnellantworten und Ansagen“ einen Dienst und eine Sprache oder wähle beides direkt in der Aktion. Der Anruf wurde nicht angenommen."
+    },
+    "agent_installing": {
+      "message": "Die Station wird eingerichtet. Das dauert nach einem Neustart der Station oder einem Update einige Minuten, danach startet die Integration von selbst."
+    },
+    "cannot_connect": {
+      "message": "Die Station ist nicht erreichbar."
+    },
+    "invalid_auth": {
+      "message": "Die Station lehnt die gespeicherten Zugangsdaten ab."
+    },
+    "wrong_station": {
+      "message": "Unter dieser Adresse antwortet eine andere Station."
+    },
+    "wrong_device": {
+      "message": "Das Gerät unter dieser Adresse ist keine Classe 300X2."
+    },
+    "invalid_identity": {
+      "message": "Die Station meldet keine Gerätekennung."
+    },
+    "invalid_response": {
+      "message": "Die Station hat eine Antwort geschickt, die nicht lesbar ist."
+    },
+    "unsupported_runtime": {
+      "message": "Die Station benötigt Firmware 1.2.1."
+    },
+    "agent_bundle_damaged": {
+      "message": "Die Dateien der Integration sind beschädigt. Installiere die Integration neu."
+    },
+    "agent_tls_key_missing": {
+      "message": "Der TLS-Schlüssel für den Agenten fehlt oder ist ungültig. Wähle im Menü des Integrationseintrags „Neu konfigurieren“."
+    },
+    "station_error": {
+      "message": "Die Station konnte nicht gelesen werden."
+    },
+    "path_not_absolute": {
+      "message": "{field} muss ein vollständiger Pfad sein, der mit einem Schrägstrich beginnt."
+    },
+    "path_invalid": {
+      "message": "{field} ist kein brauchbarer Pfad."
+    },
+    "path_outside_media": {
+      "message": "{field} muss unterhalb von {folder} liegen."
+    },
+    "path_wrong_type": {
+      "message": "{field} muss eine {type}-Datei nennen."
+    },
+    "capture_directory_is_file": {
+      "message": "Gib für die Aufnahmedateien einen Ordner an."
+    },
+    "capture_workspace_symlink": {
+      "message": "Der Ordner „captures“ für Aufnahmen ist eine Verknüpfung. Ersetze ihn durch einen echten Ordner."
+    },
+    "capture_workspace_full": {
+      "message": "Zu viele Aufnahmen in der letzten Stunde. Versuche es später noch einmal."
+    },
+    "capture_output_in_use": {
+      "message": "Eine andere Aufnahme schreibt diese Datei gerade."
+    },
+    "announcement_missing": {
+      "message": "Die Datei mit der Ansage gibt es nicht."
+    },
+    "announcement_unreadable": {
+      "message": "Die Datei mit der Ansage konnte nicht gelesen werden."
+    },
+    "announcement_silent": {
+      "message": "Die Datei mit der Ansage enthält keinen Ton."
+    },
+    "announcement_unfinished": {
+      "message": "Die Ansage war länger als die Aufnahme. Nimm länger auf oder verwende eine kürzere Ansage."
+    },
+    "capture_metadata_unreadable": {
+      "message": "Die Angaben zur Aufnahme konnten nicht gelesen werden."
+    },
+    "used_captures_unreadable": {
+      "message": "Die Liste der schon verwendeten Aufnahmen konnte nicht gelesen werden, daher bleibt die Tür zu."
+    },
+    "used_captures_full": {
+      "message": "In der letzten Minute wurden zu viele Aufnahmen verwendet, daher bleibt die Tür zu."
+    },
+    "ring_capture_other_station": {
+      "message": "Diese Aufnahme stammt von einer anderen Station. An die Station wurde nichts gesendet."
+    },
+    "images_unavailable": {
+      "message": "Die gespeicherten Bilder sind nicht verfügbar."
+    },
+    "image_unavailable": {
+      "message": "Dieses gespeicherte Bild ist nicht verfügbar."
+    },
+    "recordings_unavailable": {
+      "message": "Die Aufnahmen sind nicht verfügbar."
+    },
+    "recording_unavailable": {
+      "message": "Diese Aufnahme ist nicht verfügbar."
+    },
+    "messages_unavailable": {
+      "message": "Die Videonachrichten der Station sind nicht verfügbar."
+    },
+    "message_unavailable": {
+      "message": "Diese Videonachricht ist nicht verfügbar."
+    },
+    "messages_unreadable": {
+      "message": "Die Videonachrichten der Station konnten nicht gelesen werden."
+    },
+    "picture_unavailable": {
+      "message": "Die Bildeinstellungen sind gerade nicht verfügbar."
+    },
+    "picture_not_applied": {
+      "message": "Die Station hat diese Einstellung nicht übernommen."
+    },
+    "picture_busy": {
+      "message": "Die Station ist beschäftigt. Bitte erneut versuchen."
+    },
+    "reception_unavailable": {
+      "message": "Sprachempfang nicht verfügbar. Wähle eine Assist-Pipeline mit verfügbaren Wyoming-Diensten für Sprachausgabe sowie Spracherkennung."
+    },
+    "ram_protection_failed": {
+      "message": "Die RAM-Kopie der Stationskonfiguration konnte nicht eingerichtet oder geprüft werden. Prüfe freien Speicher und SSH-Verbindung."
+    },
+    "chime_silent": {
+      "message": "Prüfe die Klingellautstärke und schalte „Nicht stören“ aus, um einen Gong abzuspielen."
+    },
+    "next_ring_target": {
+      "message": "Eine Außenstelle mit eindeutig zugeordneter, verfügbarer Türtaste wählen."
+    },
+    "next_ring_unavailable": {
+      "message": "Verbindung und Stationsadresse prüfen. Laufenden Ruf oder vorherige Freigabe zuerst beenden."
+    },
+    "panel_message_length": {
+      "message": "Bitte 1 bis 48 Zeichen eingeben."
+    },
+    "media_action_unavailable": {
+      "message": "Sitzung konnte nicht gestartet werden. Ziel, Livevideo und Sitzungsdiagnose prüfen."
+    },
+    "assist_busy": {
+      "message": "Die Station hört noch zu oder antwortet gerade. Versuche es erneut, wenn sie fertig ist."
+    },
+    "assist_mic_device_busy": {
+      "message": "Die Station nutzt Mikrofon oder Lautsprecher gerade selbst. Versuche es erneut, wenn sie fertig ist."
+    },
+    "assist_satellite_not_loaded": {
+      "message": "Der Assist-Satellit der Station ist deaktiviert oder nicht geladen."
+    },
+    "assist_wake_words_unsupported": {
+      "message": "Die Station hat keine Aktivierungswörter: Sie hört nach einem Druck auf „Mit Assist sprechen“ oder auf Anforderung von Home Assistant zu."
+    },
+    "assist_no_recognition": {
+      "message": "Der für die Station gewählte Assistent hat keine Spracherkennung. Wähle unter Einstellungen → Sprachassistenten einen mit Sprache-zu-Text."
+    },
+    "assist_no_speech": {
+      "message": "Der für die Station gewählte Assistent hat keine Sprachausgabe. Wähle unter Einstellungen → Sprachassistenten einen mit Text-zu-Sprache."
+    },
+    "assist_not_found": {
+      "message": "Der für die Station gewählte Assistent wurde nicht gefunden. Wähle mit der Auswahl „Assistent“ einen anderen."
+    }
+  }
+}

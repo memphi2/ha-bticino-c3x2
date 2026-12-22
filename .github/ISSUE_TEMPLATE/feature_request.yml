@@ -1,0 +1,71 @@
+name: Feature request
+description: Suggest a new integration, card, media or station feature.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. Please describe the workflow and expected behavior, not only the implementation idea.
+
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use case
+      description: What are you trying to achieve?
+      placeholder: I want Home Assistant to...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Related workflow
+      multiple: true
+      options:
+        - Install / update
+        - Lovelace card
+        - Live picture
+        - Door calls
+        - Home Call
+        - Talkback / audio
+        - Visitor images / video messages
+        - Door / stair light
+        - Station agent
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_behavior
+    attributes:
+      label: Proposed behavior
+      description: What should the integration do?
+      placeholder: When ..., the integration should ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: default_or_optional
+    attributes:
+      label: Should this be default behavior or optional?
+      options:
+        - Optional
+        - Default behavior
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: device_write
+    attributes:
+      label: Would this require changing something on the station?
+      description: Station changes include settings, patches or anything kept after a restart.
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true

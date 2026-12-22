@@ -1,0 +1,108 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tests:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install tools for the native tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc libssl-dev libglib2.0-dev libturbojpeg0 \
+            libwayland-dev wayland-protocols libxkbcommon-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-bad1.0-dev
+      - name: Build the panel for the host
+        # The panel and adapter tests skip without these; build them so they run.
+        run: |
+          cache="$RUNNER_TEMP/c3x2-panel"
+          lvgl=$(sed -n 's/^lvgl=//p' scripts/release.sh)
+          git init -q "$cache/lvgl"
+          git -C "$cache/lvgl" fetch -q --depth 1 https://github.com/lvgl/lvgl.git "$lvgl"
+          git -C "$cache/lvgl" checkout -q FETCH_HEAD
+          make -C panel CACHE="$cache" dev
+          echo "C3X2_PANEL_CACHE=$cache" >>"$GITHUB_ENV"
+          echo "GST_SDK_CFLAGS=$(pkg-config --cflags gstreamer-1.0 gstreamer-webrtc-1.0 gstreamer-sdp-1.0)" >>"$GITHUB_ENV"
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Strict types for checked modules
+        run: |
+          python -m mypy --strict --explicit-package-bases --follow-imports=silent --enable-error-code deprecated \
+            custom_components/bticino_c3x2/{action_events,agent_client,agent_transport,answer_source,api,audio_options,blueprint_installer,bus_frames,chimes,contract_base,device_trigger,devices,diagnostics,display_overlay,door_session,door_sound,event_report}.py \
+            custom_components/bticino_c3x2/{flash,frontend,manual,media_cache,media_sdp,memory_diagnostics,notify,panel_access,panel_card_flow,panel_choices,panel_command,panel_conditions,panel_design_view,panel_drawing,panel_entry,panel_extras,panel_gauge,panel_history,panel_jobs,panel_language,panel_launch}.py \
+            custom_components/bticino_c3x2/{panel_power,panel_power_stats,panel_render,panel_scripts,panel_ssh,panel_status,panel_tile_import,picture_buffer,picture_clock,picture_profiles,ram_cleanup,ram_guard}.py \
+            custom_components/bticino_c3x2/{service_target,spectral_audio,ssh_key,stt_transcribe,targets,tasks,video_messages,wire}.py
+      - name: Tests and coverage of setup, diagnostics and protocol checks
+        run: |
+          python -m pytest -q --cov=custom_components.bticino_c3x2 --cov-report=term:skip-covered
+          python -m coverage report --include='*/bticino_c3x2/__init__.py,*/bticino_c3x2/config_flow.py,*/bticino_c3x2/diagnostics.py,*/bticino_c3x2/flash.py,*/bticino_c3x2/media_sdp.py,*/bticino_c3x2/memory_diagnostics.py,*/bticino_c3x2/panel_choices.py,*/bticino_c3x2/panel_conditions.py,*/bticino_c3x2/panel_design_view.py,*/bticino_c3x2/panel_gauge.py,*/bticino_c3x2/panel_scripts.py,*/bticino_c3x2/panel_tile_import.py,*/bticino_c3x2/stt_transcribe.py,*/bticino_c3x2/wire.py' --fail-under=100
+
+          python -m coverage json -o "$RUNNER_TEMP/coverage.json"
+          python - <<'PYTHON'
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path("custom_components/bticino_c3x2")
+          results = json.loads((Path(os.environ["RUNNER_TEMP"]) / "coverage.json").read_text())["files"]
+          remaining = []
+          modules = sorted(root.rglob("*.py"))
+          for path in modules:
+              if path.as_posix() not in results:
+                  remaining.append((path.name, "No data"))
+                  continue
+              counts = results[path.as_posix()]["summary"]
+              lines = counts["num_statements"]
+              covered = counts["covered_lines"]
+              if lines and 100 * covered <= 95 * lines:
+                  remaining.append((path.name, f"{covered}/{lines}"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("## Home Assistant module coverage", file=out)
+              print(f"{len(remaining)} of {len(modules)} modules need coverage review.", file=out)
+              if remaining:
+                  print("\n| Module | Lines covered |\n| --- | --- |", file=out)
+                  for name, result in remaining:
+                      print(f"| `{name}` | {result} |", file=out)
+          PYTHON
+
+          for module in action_events agent_client api bus_frames device_trigger devices display_overlay manual panel_access panel_card_flow panel_command panel_entry panel_extras panel_history panel_language panel_power_stats panel_render panel_tiles picture_profiles spectral_audio targets; do
+            python -m coverage report --include="*/bticino_c3x2/$module.py" --precision=4 --fail-under=95.0001
+          done
+
+  hacs:
+    # The HACS action validates public repositories only.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: HACS validation
+        uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main
+        with:
+          category: integration
+
+  hassfest:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Hassfest
+        uses: home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235 # master

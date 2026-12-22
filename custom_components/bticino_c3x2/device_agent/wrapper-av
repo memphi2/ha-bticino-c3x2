@@ -1,0 +1,6 @@
+#!/bin/sh
+# Mounted over the media program. Runs the program's copy in RAM with the
+# media owner loaded.
+export C3X2_LOCAL_AM_DIRECTORY=/var/volatile/c3x2-agent
+export LD_PRELOAD=/var/volatile/c3x2-agent/libc3x2-av-owner.so
+exec /var/volatile/c3x2-agent/stock/bt_av_media "$@"

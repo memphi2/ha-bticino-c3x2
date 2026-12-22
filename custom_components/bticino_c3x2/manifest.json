@@ -1,0 +1,37 @@
+{
+  "domain": "bticino_c3x2",
+  "name": "BTicino C3X2",
+  "after_dependencies": [
+    "assist_pipeline",
+    "assist_satellite",
+    "energy",
+    "recorder"
+  ],
+  "codeowners": [
+    "@memphi2"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "lovelace",
+    "web_rtc",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/memphi2/ha-bticino-c3x2",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/memphi2/ha-bticino-c3x2/issues",
+  "requirements": [
+    "aiortc==1.17.2",
+    "asyncssh>=2.24.1",
+    "numpy>=2.0.0"
+  ],
+  "version": "0.9.1",
+  "zeroconf": [
+    {
+      "type": "_workstation._tcp.local.",
+      "name": "bticino-classe300x2*"
+    }
+  ]
+}

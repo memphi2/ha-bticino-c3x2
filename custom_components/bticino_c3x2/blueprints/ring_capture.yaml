@@ -1,0 +1,130 @@
+blueprint:
+  name: BTicino C3X2 Ring capture
+  description: Capture a short MP4/WAV/JPEG set when the doorbell of the door station rings. With a speech-to-text entity chosen in the AI settings of the integration, a recording with sound is also transcribed and the text is kept with the capture. Optionally compare that transcript with a phrase. Unlocking is off by default.
+  domain: automation
+  source_url: https://github.com/memphi2/ha-bticino-c3x2/blob/main/custom_components/bticino_c3x2/blueprints/ring_capture.yaml
+  input:
+    entrance:
+      name: Entrance
+      description: Choose the outdoor units whose rings to handle.
+      selector:
+        device:
+          multiple: true
+          filter:
+            - integration: bticino_c3x2
+              model: Outdoor station
+    duration_seconds:
+      name: Duration
+      description: Capture duration in seconds.
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 15
+          mode: slider
+    include_audio:
+      name: Include audio
+      description: Save device audio when available.
+      default: true
+      selector:
+        boolean:
+    capture_file_dir:
+      name: Capture file directory
+      description: Base directory for isolated recording workspaces. Latest WAV, frame and metadata paths remain pointers to the most recent capture.
+      default: /media/c3x2
+      selector:
+        text:
+    phrase_decision:
+      name: Phrase check
+      collapsed: true
+      input:
+        expected_phrase:
+          name: Expected phrase
+          description: Leave empty to skip the check. Requires audio and speech-to-text. Case, punctuation and extra spaces are ignored, but every word must match.
+          default: ""
+          selector:
+            text:
+        unlock_on_match:
+          name: Unlock on match
+          description: Physically opens the calling entrance on a fresh, unused match. Anyone who knows or replays the phrase could open the door.
+          default: false
+          selector:
+            boolean:
+        decision_path:
+          name: Decision file
+          description: Where to write the result of the comparison.
+          default: /media/c3x2/analysis/decision.json
+          selector:
+            text:
+
+# The action returns after the transcript; the next ring is recorded meanwhile.
+mode: parallel
+max: 3
+max_exceeded: silent
+
+trigger:
+  # The entrance's doorbell ring event; its door event has no ring.
+  - trigger: event.received
+    target:
+      device_id: !input entrance
+    options:
+      event_type: ring
+
+variables:
+  doorbell_event: "{{ trigger.to_state.entity_id }}"
+  # An outdoor unit's device hangs below the station, which has the selector.
+  doorbell_device: "{{ device_id(doorbell_event) }}"
+  c3x2_device: "{{ device_attr(doorbell_device, 'via_device_id') or doorbell_device }}"
+  c3x2_entities: "{{ device_entities(c3x2_device) | list }}"
+  call_id: "{{ trigger.to_state.attributes.call_id | default('', true) if trigger.to_state else '' }}"
+  # The station's selector that lets Home Assistant take the entrance's calls.
+  entrance_calls_entity: >-
+    {% set ns = namespace(entity='') %}
+    {% for entity_id in c3x2_entities %}
+      {% if entity_id.startswith('select.')
+            and state_attr(entity_id, 'handles') == 'entrance_calls' %}
+        {% set ns.entity = entity_id %}
+      {% endif %}
+    {% endfor %}
+    {{ ns.entity }}
+  entry_id: "{{ config_entry_id(doorbell_event) or '' }}"
+  capture_file_dir: !input capture_file_dir
+  expected_phrase: !input expected_phrase
+
+condition:
+  - condition: template
+    value_template: >-
+      {{ entry_id not in ['', none] and call_id not in ['', none] }}
+  - condition: template
+    value_template: "{{ is_state(entrance_calls_entity, 'ha') }}"
+
+action:
+  - service: bticino_c3x2.capture_doorbell_call
+    target:
+      entity_id: "{{ doorbell_event }}"
+    data:
+      call_id: "{{ call_id }}"
+      duration_seconds: !input duration_seconds
+      include_audio: !input include_audio
+      wav_output_dir: "{{ capture_file_dir }}"
+    response_variable: capture
+  # Only this ring's own fresh recording with sound is compared.
+  - if:
+      - condition: template
+        value_template: >-
+          {{ expected_phrase | trim != '' and capture is mapping
+             and capture.capture_mode == 'ring' and capture.include_audio is true
+             and capture.entry_id == entry_id and capture.call_id == call_id
+             and capture.transcript is string and capture.transcript | trim != ''
+             and capture.capture_id is string and capture.capture_id is match('^[a-f0-9]{32}$')
+             and capture.metadata_path is string
+             and capture.metadata_path.endswith('/captures/' ~ capture.capture_id ~ '/latest.capture.json') }}
+    then:
+      - service: bticino_c3x2.evaluate_ring_analysis
+        target:
+          entity_id: "{{ doorbell_event }}"
+        data:
+          expected_phrase: !input expected_phrase
+          capture_path: "{{ capture.metadata_path }}"
+          decision_path: !input decision_path
+          unlock_on_match: !input unlock_on_match

@@ -1,0 +1,144 @@
+{
+  "entity": {
+    "button": {
+      "door": {
+        "default": "mdi:door-open"
+      },
+      "open_door": {
+        "default": "mdi:door-open"
+      },
+      "staircase_light": {
+        "default": "mdi:lightbulb"
+      },
+      "learn_hum_device": {
+        "default": "mdi:equalizer"
+      },
+      "learn_hum": {
+        "default": "mdi:waveform"
+      },
+      "assist_listen": {
+        "default": "mdi:microphone-message"
+      }
+    },
+    "event": {
+      "call_outcome": {
+        "default": "mdi:phone-log"
+      },
+      "intercom_call": {
+        "default": "mdi:phone-voip"
+      },
+      "stair_light": {
+        "default": "mdi:lightbulb"
+      },
+      "activation": {
+        "default": "mdi:gesture-tap-button"
+      },
+      "door": {
+        "default": "mdi:door-open"
+      }
+    },
+    "switch": {
+      "save_images": {
+        "default": "mdi:camera-burst"
+      },
+      "stream_snapshots": {
+        "default": "mdi:camera-burst"
+      },
+      "answering_machine": {
+        "default": "mdi:voicemail"
+      }
+    },
+    "sensor": {
+      "missed_calls": {
+        "default": "mdi:phone-missed"
+      },
+      "visitor_description": {
+        "default": "mdi:account-eye"
+      },
+      "flash_storage": {
+        "default": "mdi:memory",
+        "state": {
+          "normal": "mdi:check-circle-outline",
+          "warning": "mdi:alert-outline",
+          "critical": "mdi:alert-circle",
+          "unknown": "mdi:help-circle-outline"
+        }
+      }
+    },
+    "select": {
+      "ha_entrance_calls": {
+        "default": "mdi:phone-in-talk"
+      },
+      "pipeline": {
+        "default": "mdi:robot-happy-outline"
+      },
+      "vad_sensitivity": {
+        "default": "mdi:account-voice-off"
+      }
+    },
+    "binary_sensor": {
+      "panel_lit": {
+        "default": "mdi:monitor"
+      }
+    },
+    "notify": {
+      "panel_notice": {
+        "default": "mdi:message-text"
+      }
+    },
+    "assist_satellite": {
+      "assist": {
+        "default": "mdi:account-voice",
+        "state": {
+          "listening": "mdi:microphone",
+          "processing": "mdi:chat-processing",
+          "responding": "mdi:bullhorn"
+        }
+      }
+    }
+  },
+  "services": {
+    "camera_picture": {
+      "service": "mdi:tune"
+    },
+    "answer_call": {
+      "service": "mdi:phone"
+    },
+    "hangup_call": {
+      "service": "mdi:phone-hangup"
+    },
+    "reply_to_call": {
+      "service": "mdi:message-reply-text"
+    },
+    "capture_doorbell_call": {
+      "service": "mdi:record-rec"
+    },
+    "evaluate_ring_analysis": {
+      "service": "mdi:text-recognition"
+    },
+    "receive_visitor": {
+      "service": "mdi:account-voice"
+    },
+    "panel_message": {
+      "service": "mdi:message-text-outline"
+    },
+    "arm_next_ring": {
+      "service": "mdi:doorbell"
+    },
+    "unlock_call": {
+      "service": "mdi:door-open"
+    },
+    "start_live_view": {
+      "service": "mdi:video"
+    },
+    "stop_live_view": {
+      "service": "mdi:video-off"
+    },
+    "start_home_call": {
+      "service": "mdi:phone"
+    },
+    "stop_home_call": {
+      "service": "mdi:phone-hangup"
+    }
+  }
+}

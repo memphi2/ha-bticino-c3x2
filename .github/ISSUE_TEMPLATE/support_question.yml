@@ -1,0 +1,58 @@
+name: Setup or support question
+description: Ask for help with installation, setup, the card or configuration.
+title: "[Support]: "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when you are stuck during setup or configuration and do not yet have a confirmed bug.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      placeholder: I am trying to add the BTicino C3X2 Doorbell card...
+    validations:
+      required: true
+
+  - type: textarea
+    id: stuck
+    attributes:
+      label: Where are you stuck?
+      description: Include the exact screen, step, repair issue, error message or card behavior.
+    validations:
+      required: true
+
+  - type: input
+    id: integration_version
+    attributes:
+      label: Integration version
+      placeholder: "0.9.1"
+    validations:
+      required: true
+
+  - type: input
+    id: home_assistant_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.3"
+    validations:
+      required: true
+
+  - type: input
+    id: station_firmware
+    attributes:
+      label: Station firmware
+      placeholder: "1.2.1"
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Setup checks
+      options:
+        - label: I read the Setup guide.
+          required: true
+        - label: I restarted Home Assistant after installing or updating.
+          required: true

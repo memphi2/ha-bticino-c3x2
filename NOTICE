@@ -1,0 +1,41 @@
+BTicino Classe 300X2 (C3X2) Home Assistant Integration
+Copyright 2026 contributors to the ha-bticino-c3x2 project
+
+This product includes software developed for the BTicino C3X2 Home Assistant
+Integration project.
+
+The integration icon is the project-owned brand/icon.png of the BTicino
+C300X Home Assistant Integration project, from commit
+a0d2088b0767314fe01e71363f9dd51767adff7e. The doorbell card, the SSH key
+parsing and the visitor images and history are ported from that project's
+own code. The picture controls are adapted for C3X2 live sessions from
+the C300X card at e7bda2d611a64d7c70d69c4fd59d4aeda94ddcd6. Also ported
+from that project's own code: the integration modules call_registry,
+capture_files, capture_transcript, card_targets, media, media_cache,
+message_transcript, repair_issues, repairs, ring_decision, service_target,
+stt_transcribe, unit_entity, unit_platforms, video_messages and visitor_ai,
+the blueprints doorbell_call_android, doorbell_call_ios,
+doorbell_notification and ring_capture, scripts/audit_github_privacy.py with
+its test, and the station agent's Wi-Fi reader
+native_agent/src/wifi_nl80211.c and native_agent/src/wifi_worker.c.
+Copyright 2026 BTicino C300X contributors.
+
+THIRD_PARTY_NOTICES lists build inputs and license information for the
+station agent and display client. The installation archive also contains
+PANEL_NOTICES for the client libraries, fonts and generated protocols.
+
+This project is an independent community project. It is not affiliated with,
+endorsed by, sponsored by, or certified by BTicino, Legrand, Netatmo, Home
+Assistant, Nabu Casa, OpenAI, Anthropic, or other referenced projects.
+
+BTicino, Classe 300X, Classe 300X2, Legrand, Netatmo, Home Assistant, Nabu
+Casa, OpenAI, Codex, Anthropic, Claude, Ko-fi, and other referenced names are
+trademarks or names of their respective owners. They are used only for
+compatibility, attribution, and descriptive reference.
+
+This repository must not contain BTicino/Legrand firmware images, extracted
+firmware trees or files, code taken from firmware or apps, Android APKs,
+network captures, local device backups, or local secrets.
+
+The installation archive also contains a compiled Smart Home display client.
+See PANEL_NOTICES in the archive for LVGL, font and Wayland protocol credits.

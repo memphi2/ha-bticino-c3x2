@@ -1,0 +1,87 @@
+blueprint:
+  name: BTicino C3X2 Automatic quick reply
+  domain: automation
+  description: >-
+    After a delay, answer a still ringing outdoor call, speak one sentence
+    to the visitor and hang up. Requires live video and Home Assistant as
+    the call destination. Use one automation per entrance.
+  input:
+    entrance:
+      name: Entrance
+      description: Choose the outdoor unit whose rings to handle.
+      selector:
+        device:
+          filter:
+            - integration: bticino_c3x2
+              model: Outdoor station
+    delay_seconds:
+      name: Wait before answering
+      description: Speech preparation can take additional time.
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 60
+          step: 1
+          unit_of_measurement: s
+          mode: box
+    reply:
+      name: Sentence for the visitor
+      description: Up to 200 characters. Uses the station integration's speech settings.
+      selector:
+        text:
+
+trigger:
+  # The entrance's doorbell ring event; its door event has no ring.
+  - trigger: event.received
+    target:
+      device_id: !input entrance
+    options:
+      event_type: ring
+
+variables:
+  doorbell: "{{ trigger.to_state.entity_id }}"
+  reply_text: !input reply
+  call_id: "{{ trigger.to_state.attributes.call_id | default('', true) if trigger.to_state is defined and trigger.to_state else '' }}"
+  camera: "{{ state_attr(doorbell, 'camera_entity_id') or '' }}"
+action:
+  - condition: template
+    value_template: >-
+      {{ trigger is defined and trigger.platform | default('') == 'event.received'
+         and trigger.from_state is not none
+         and trigger.to_state.attributes.event_type | default('') == 'ring'
+         and trigger.to_state.attributes.attribution | default('') == 'caller_frame'
+         and trigger.to_state.attributes.unit | default('', true) != ''
+         and call_id is string and 0 < call_id | length <= 64
+         and camera is string and camera.startswith('camera.')
+         and reply_text is string and 0 < reply_text | trim | length <= 200 }}
+  - wait_template: &cancelled >-
+      {{ not has_value(camera)
+         or states(doorbell) != trigger.to_state.state
+         or state_attr(doorbell, 'camera_entity_id') != camera
+         or state_attr(doorbell, 'call_id') != call_id
+         or state_attr(camera, 'quick_reply_supported') is not true
+         or state_attr(camera, 'call_kind') != 'ring'
+         or state_attr(camera, 'call_id') != call_id
+         or state_attr(camera, 'call_unit') != trigger.to_state.attributes.unit
+         or state_attr(camera, 'call_attribution') != 'caller_frame'
+         or state_attr(camera, 'call_state') != 'ringing'
+         or state_attr(camera, 'answered') is not false
+         or state_attr(camera, 'local_pickup') is not false }}
+    timeout:
+      seconds: !input delay_seconds
+    continue_on_timeout: true
+  - condition: template
+    value_template: "{{ wait.completed is false }}"
+  - condition: not
+    conditions:
+      - condition: template
+        value_template: *cancelled
+  - service: bticino_c3x2.reply_to_call
+    target:
+      entity_id: "{{ doorbell }}"
+    data:
+      call_id: "{{ call_id }}"
+      message: "{{ reply_text | trim }}"
+mode: parallel
+max: 2

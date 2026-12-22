@@ -1,0 +1,56 @@
+blueprint:
+  name: BTicino C3X2 Calendar reminder
+  domain: automation
+  description: >-
+    Show a calendar title on the Smart Home panel for 12 seconds.
+    Timed events include their local start time. Enable wake to show reminders
+    when Smart Home is closed. A busy station may skip the reminder.
+  input:
+    calendar:
+      name: Calendar
+      selector:
+        entity:
+          filter:
+            - domain: calendar
+    station:
+      name: Indoor station with Smart Home enabled
+      selector:
+        device:
+          filter:
+            - integration: bticino_c3x2
+              model: Classe 300X2
+    advance:
+      name: Remind me
+      default: "-00:15:00"
+      selector:
+        select:
+          options:
+            - {label: At the start, value: "00:00:00"}
+            - {label: 5 minutes before, value: "-00:05:00"}
+            - {label: 15 minutes before, value: "-00:15:00"}
+            - {label: 30 minutes before, value: "-00:30:00"}
+            - {label: 1 hour before, value: "-01:00:00"}
+            - {label: 1 day before, value: "-24:00:00"}
+    wake:
+      name: Wake the display and open Smart Home
+      default: false
+      selector:
+        boolean: {}
+trigger:
+  - platform: calendar
+    entity_id: !input calendar
+    event: start
+    offset: !input advance
+action:
+  - service: bticino_c3x2.panel_message
+    target:
+      device_id: !input station
+    data:
+      wake: !input wake
+      message: >-
+        {% set event = trigger.calendar_event %}
+        {% set title = (event.summary | default('', true)).split() | join(' ') %}
+        {% set time = '' if event.all_day else as_local(as_datetime(event.start)).strftime('%H:%M ') %}
+        {{ (time ~ (title or 'Calendar'))[:48] | trim }}
+  - delay: "00:00:12"
+mode: queued

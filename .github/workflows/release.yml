@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+  artifact-metadata: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Check the tag against the manifest
+        run: |
+          version=$(python -c "import json; print(json.load(open('custom_components/bticino_c3x2/manifest.json'))['version'])")
+          test "v$version" = "$GITHUB_REF_NAME"
+          test -f ".github/release-notes/$GITHUB_REF_NAME.md"
+      - name: Check repository content
+        run: python scripts/check_repo.py
+      - name: Build the agent, panel and installation archive
+        run: |
+          cache="$HOME/.cache/c3x2-panel"
+          mkdir -p "$cache"
+          git clone --depth 1 --branch v9.6.1 https://github.com/lvgl/lvgl.git "$cache/lvgl"
+          test "$(git -C "$cache/lvgl" rev-parse HEAD)" = a57f5f6880774798fed780267f0c7f7ed28e4973
+          LVGL="$cache/lvgl" bash scripts/release.sh
+          python scripts/audit_github_privacy.py --file dist/bticino_c3x2.zip
+      - name: Attest the installation and source archives
+        if: ${{ !github.event.repository.private || vars.ENABLE_PRIVATE_ATTESTATIONS == 'true' }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: |
+            dist/bticino_c3x2.zip
+            dist/bticino_c3x2-sources.tar.gz
+            dist/SHA256SUMS
+            dist/NATIVE-SHA256SUMS
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag dist/bticino_c3x2.zip dist/bticino_c3x2-sources.tar.gz dist/SHA256SUMS dist/NATIVE-SHA256SUMS \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file ".github/release-notes/$GITHUB_REF_NAME.md"

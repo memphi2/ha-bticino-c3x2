@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup
+    url: https://github.com/memphi2/ha-bticino-c3x2/blob/main/docs/c3x2/1-setup.md
+    about: Install the integration, connect the station, choose the settings and add the card.
+  - name: Troubleshooting
+    url: https://github.com/memphi2/ha-bticino-c3x2/blob/main/docs/c3x2/3-troubleshooting.md
+    about: Check this first for setup, card, live picture, call and audio problems.
+  - name: Releases and update notes
+    url: https://github.com/memphi2/ha-bticino-c3x2/releases
+    about: Review current release notes and update instructions.
+  - name: Discussions
+    url: https://github.com/memphi2/ha-bticino-c3x2/discussions
+    about: Questions and ideas that are not a bug report.

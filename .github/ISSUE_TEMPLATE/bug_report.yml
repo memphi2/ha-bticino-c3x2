@@ -1,0 +1,134 @@
+name: Bug report
+description: Report a reproducible problem with the integration, card, media or station agent.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Please fill in the fields below so the issue can be analyzed without repeated back-and-forth.
+
+        Do not paste SSH keys, passwords, agent tokens, private URLs or full diagnostics containing personal data.
+
+  - type: dropdown
+    id: affected_area
+    attributes:
+      label: Affected area
+      description: Select every area that is affected.
+      multiple: true
+      options:
+        - Install / update
+        - Setup / discovery
+        - Lovelace card
+        - Live picture
+        - Door calls / pickup
+        - Home Call
+        - Talkback / audio
+        - Door / stair light buttons
+        - Visitor images / video messages
+        - Station agent / repair
+        - Wi-Fi fix
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: integration_version
+    attributes:
+      label: Integration version
+      placeholder: "0.9.1"
+    validations:
+      required: true
+
+  - type: input
+    id: home_assistant_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.3"
+    validations:
+      required: true
+
+  - type: input
+    id: station_firmware
+    attributes:
+      label: Station firmware
+      description: Shown on the station device in Home Assistant.
+      placeholder: "1.2.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: Installation method
+      options:
+        - Home Assistant Marketplace
+        - Manual custom_components copy
+        - Development checkout
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: prechecks
+    attributes:
+      label: Pre-checks
+      description: Please complete these before submitting.
+      options:
+        - label: I restarted Home Assistant after installing or updating the integration.
+          required: true
+        - label: I hard-reloaded the browser or cleared the Home Assistant app cache.
+          required: true
+        - label: I searched existing issues and release notes.
+          required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happens instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact path, button, service or card action used.
+      placeholder: |
+        1. Open ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste only the relevant Home Assistant log excerpt. Redact tokens and private URLs.
+      render: text
+      placeholder: |
+        Logger: custom_components.bticino_c3x2...
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Attach the device diagnostics if possible. Redact private data.
+      placeholder: Drag and drop the diagnostics file here, or explain why it is not available.
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Screenshots, browser or app details, network setup or anything else that helps.

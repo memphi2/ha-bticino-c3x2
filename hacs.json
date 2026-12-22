@@ -1,0 +1,7 @@
+{
+  "name": "BTicino C3X2",
+  "homeassistant": "2026.12.3",
+  "zip_release": true,
+  "filename": "bticino_c3x2.zip",
+  "render_readme": true
+}

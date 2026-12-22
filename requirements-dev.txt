@@ -1,0 +1,26 @@
+homeassistant==2026.12.3
+asyncssh==2.25.0
+pytest==9.2.0
+pytest-xdist==3.9.0
+pytest-cov==7.1.0
+mypy==2.5.0
+ruff==0.17.8
+aiortc==1.17.2
+
+# The frontend integration the card registers with; HA's own pin for 2026.12.3.
+home-assistant-frontend==20261125.7
+
+# HA's own pins for 2026.12.3, so the tests use the versions HA runs.
+numpy==2.3.2
+av==19.0.2
+PyTurboJPEG==1.8.3
+
+# The assist pipeline the reception test loads; HA's own pins for 2026.12.3.
+aiohasupervisor==0.11.0
+gazetteer-matcher==1.1.0
+ha-ffmpeg==3.2.2
+hassil==3.13.1
+home-assistant-intents==2026.12.1
+mutagen==1.48.1
+pymicro-vad==1.0.1
+pyspeex-noise==1.0.2

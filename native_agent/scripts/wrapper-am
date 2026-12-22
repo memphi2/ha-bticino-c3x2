@@ -1,0 +1,6 @@
+#!/bin/sh
+# Mounted over the call service program. Runs the program's copy in RAM
+# with the local adapter loaded.
+export C3X2_LOCAL_AM_DIRECTORY=/var/volatile/c3x2-agent
+export LD_PRELOAD=/var/volatile/c3x2-agent/libc3x2-am-local.so
+exec /var/volatile/c3x2-agent/stock/bt_answering_machine "$@"
