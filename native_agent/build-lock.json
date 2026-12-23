@@ -1,7 +1,7 @@
 {
-  "inputs_sha256": "d5a15228d1ce0f3daeb5a32c0e4f82af2dc7c05ba34a2ea00cafe92a250b196c",
+  "inputs_sha256": "17e1d71c9febc51cae8f74a0e18d47bf53501e5ed512341521af6c4e2589fc16",
   "outputs": {
-    "device_agent/c3x2-agent": "ab3a417dd208c5758dd8ed1d5845519595ee664d95b717aa8a1c6be60ce13f1a",
+    "device_agent/c3x2-agent": "3e3354f28f990e4bfdfbb08d9458fc6996774b330413adb4cc553a8a109af13f",
     "device_agent/c3x2-am-link": "1fb06ecdd71051ac65c11f19d87854f21609a4050c6092197943a38a85f3c0ac",
     "device_agent/libc3x2-am-local.so": "ba807edd594dfa5f9355926a6e1c7284019e58cf2a1e0076777095a2254db192",
     "device_agent/libc3x2-av-owner.so": "171f3f3e19c4262d46a86a3166ee4c9155f2cb1045ee018a1963cf28e022861d"

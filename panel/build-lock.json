@@ -1,7 +1,7 @@
 {
-  "inputs_sha256": "502401ea4d9e35c89c5a85b35eaac53123feb3f7afa39624f4bdce8a1c371952",
+  "inputs_sha256": "d918bb4de9b24abcddaf197bf53b7f848f791268effc170791ff9eefac968f74",
   "outputs": {
-    "c3x2-panel": "10ca822b7997bb42faf9834edb08fa181a73e13975c08fb7cdd26f6a9e212205",
+    "c3x2-panel": "4e4da105232c4ad05d906ed3ede4b724a21dcade723023c609d39366a58017d2",
     "favourite.bin": "0efc81bb23565d6a70475b77d9b8a3d005d9a7a1a0d20c918008e808dfb349f2",
     "PANEL_NOTICES": "a26e77d9f89f855af6f8d6d1ff746c810e0245535f68bb0fa34ee48757848153"
   }
