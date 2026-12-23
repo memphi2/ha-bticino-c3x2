@@ -442,7 +442,6 @@ OWN_FILES = {
         "support_question.yml",
     },
     ".github/release-notes": {
-        "v0.9.1.md",
         "v0.9.2.md",
     },
     ".github/workflows": {
