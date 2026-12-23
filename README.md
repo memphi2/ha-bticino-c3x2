@@ -2,7 +2,7 @@
 
 [![License Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-**Version 0.9.1 · Unofficial integration**
+**Version 0.9.2 · Unofficial integration**
 
 Watch your entrance, answer a ring, talk to visitors and control the door
 and stair light from Home Assistant. The optional **Smart Home** panel
@@ -129,5 +129,5 @@ You can also support development on Ko-fi. Contributions are optional.
 All features and support remain free.
 
 <p align="center">
-  <a href="https://ko-fi.com/oliver7557"><img src="docs/images/readme/support-ko-fi.webp" alt="Support development on Ko-fi" width="460"></a>
+  <a href="https://ko-fi.com/oliver7557"><img src="docs/images/readme/support-ko-fi.webp" alt="Support development on Ko-fi" width="260"></a>
 </p>

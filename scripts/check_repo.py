@@ -443,6 +443,7 @@ OWN_FILES = {
     },
     ".github/release-notes": {
         "v0.9.1.md",
+        "v0.9.2.md",
     },
     ".github/workflows": {
         "codeql.yml",
