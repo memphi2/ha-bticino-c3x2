@@ -14,7 +14,7 @@
 3. Restart Home Assistant **once**. Allow time for the station to reconnect.
    Reload the dashboard in your browser to pick up the card.
 4. Check **Download diagnostics** on the integration. For this build,
-   the integration and `data.agent_version` should both show `0.9.1`.
+   the integration and `data.agent_version` should both show `0.9.2`.
    Review the [configuration](configuration.md) and run the
    [quick checks](verification.md) before resuming automations.
 
